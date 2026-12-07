@@ -1,0 +1,29 @@
+# ---- 系统 / 编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 依赖 ----
+node_modules/
+package-lock.json
+
+# ---- 本地工作目录（不进仓库） ----
+.workbuddy/
+_audit/
+_verify/
+review/
+generated-images/
+_preview/
+
+# ---- 内部工作笔记 ----
+个人网站素材清单.md
+网页设计优化建议.md
+
+# ---- 开发过程的临时校验文件 ----
+*.txt
+*.log
+_chk.js
+_*.html
+_*.py
+_*.png
+_*.jpg
