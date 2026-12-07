@@ -998,7 +998,7 @@
   .tl-track{position:relative}
   .tl-item{
     position:relative;display:grid;grid-template-columns:92px 1fr;gap:28px;
-    padding:0 0 44px;
+    padding:0 0 36px;
   }
   .tl-item:last-child{padding-bottom:0}
   .tl-item::before{ /* spine */
@@ -1012,17 +1012,18 @@
   }
   .tl-body{min-width:0}
   .tl-name{font-family:var(--serif-cn);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:2px;line-height:1.3}
-  .tl-sub{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted);margin-bottom:16px}
-  .tl-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}
-  .tl-fig{background:var(--paper-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
-  .tl-fig img{width:100%;height:auto;display:block} /* full image, no square crop */
-  .tl-fig figcaption{font-size:11px;color:var(--muted);text-align:center;padding:8px 0;letter-spacing:1px}
+  .tl-sub{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted);margin-bottom:10px}
+  .tl-boards{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+  .tl-fig{background:var(--paper-2);border:1px solid var(--line-2);border-radius:3px;overflow:hidden}
+  .tl-fig img{height:62px;width:auto;display:block} /* 等高缩略：完整图版不裁切 */
+  .tl-fig figcaption{font-size:8px;color:var(--muted);text-align:center;padding:3px 5px 4px;letter-spacing:.3px;line-height:1.3}
   @media(max-width:560px){
     .tl-item{grid-template-columns:60px 1fr;gap:16px;padding-bottom:34px}
     .tl-item::before{left:71px}
     .tl-marker{left:65px;top:8px}
     .tl-year{font-size:18px;padding-top:0}
-    .tl-boards{grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:10px}
+    .tl-fig img{height:50px}
+    .tl-fig figcaption{font-size:7.5px;padding:2px 4px 3px}
   }
 
   /* ---------- PROJECT DETAIL ---------- */
@@ -1345,8 +1346,8 @@
     font-size:12.5px;color:var(--muted);letter-spacing:.3px;margin-top:3px}
   .tl-sub .tl-sub-en{display:block;font-family:var(--serif);font-style:italic;
     font-size:12px;margin-top:2px;opacity:.85}
-  .tl-fig figcaption .cap-en{font-family:var(--serif);font-style:italic;
-    font-size:10px;opacity:.72;margin-left:4px}
+  .tl-fig figcaption .cap-en{display:block;font-family:var(--serif);font-style:italic;
+    font-size:7px;opacity:.6;margin-left:0;margin-top:1px;letter-spacing:.2px}
 
   /* --- contact --- */
   .contact-row a .a-en{font-family:var(--serif);font-style:italic;font-size:10.5px;
@@ -2162,81 +2163,201 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
     <div data-page-node-id="59If1BEuFRUneFHUFX7ivH" class="works-timeline">
       <p data-page-node-id="hvAGq8YIkQZYPFB4krAkjW" class="eyebrow">Timeline</p>
       <h3 data-page-node-id="P4GBn9YdAbCFSmHrV6bpZj" class="tl-title">获奖作品时间线</h3>
-      <p data-page-node-id="3AjDr9ndvCDqdv9EtfU6of" class="sec-sub"><span data-page-node-id="IuhjDBq5FwyC6V70EEklqB" class="sub-zh">全部竞赛图版按时间顺序排列</span><span data-page-node-id="rCjyLMwDBnNBzRavN7Qpwm" class="sub-en">All competition boards in chronological order </span></p>
+      <p data-page-node-id="3AjDr9ndvCDqdv9EtfU6of" class="sec-sub"><span data-page-node-id="IuhjDBq5FwyC6V70EEklqB" class="sub-zh">全部作品图版按时间顺序排列</span><span data-page-node-id="rCjyLMwDBnNBzRavN7Qpwm" class="sub-en">All works and their boards, in chronological order </span></p>
       <div data-page-node-id="y49yHAbejoji0FWDFO2DbX" class="tl-track">
-
-        <div data-page-node-id="hFiPCNfNaLhSb9LSgUqp69" class="tl-item">
-          <span data-page-node-id="S9SuNMfF77H0BVwIQKDVHL" class="tl-marker"></span>
-          <div data-page-node-id="p5PYi60VnNuEFrTtVBnO41" class="tl-year">2019</div>
-          <div data-page-node-id="iFaqpaxB6dsJDZ7lcAwRi0" class="tl-body">
-            <h4 data-page-node-id="M9tNlumJ3I3RdKXspMQx7i" class="tl-name">浮山社区图书馆<span data-page-node-id="P1bHGdOAxHYtxXCQW0xDdN" class="tl-en">Fushan Community Library</span></h4>
-            <p data-page-node-id="B6exKo5CykwLBEEdL3bo2k" class="tl-sub">社区图书馆<span data-page-node-id="hGcCgF9LkRC8TaNb1jeWFF" class="tl-sub-en">Community library · column &amp; pillar array</span></p>
-            <div data-page-node-id="vQQo3TH9F4w5QDYZObAjlI" class="tl-boards">
-              <figure data-page-node-id="EopuyDWMNo5dYU1yzqsoYZ" class="tl-fig"><img data-page-node-id="kbYW936ERA5i9ME61zT417" src="assets/competition/library-1.jpg" alt="board 1" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="Ij8zZ7oY27ahLA7qZAmcjk">图版 1<span data-page-node-id="HlmJrHAMy83pMNun4xOQfX" class="cap-en">Board 1</span></figcaption></figure>
-              <figure data-page-node-id="iH6Ni8KvyDYl2azZwQZLf1" class="tl-fig"><img data-page-node-id="LHB1H9imNRDLJutDLizz4F" src="assets/competition/library-2.jpg" alt="board 2" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="UEFFIog71wyw5TveQw7thR">图版 2<span data-page-node-id="oEjfpCrJCYnMFePm0nds5G" class="cap-en">Board 2</span></figcaption></figure>
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2019</div>
+          <div class="tl-body">
+            <h4 class="tl-name">浮山社区图书馆<span class="tl-en">Fushan Community Library</span></h4>
+            <p class="tl-sub">课程设计 · 个人 · 2019–2020<span class="tl-sub-en">Course design · Solo · 2019–2020</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/library-1.jpg" alt="浮山社区图书馆 图版 1 / Fushan Community Library board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/library-2.jpg" alt="浮山社区图书馆 图版 2 / Fushan Community Library board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
             </div>
           </div>
         </div>
 
-        <div data-page-node-id="lD9oggl9anAcmlbbTFfmVj" class="tl-item">
-          <span data-page-node-id="TK3LKnfDLhDlFL1FosaHg8" class="tl-marker"></span>
-          <div data-page-node-id="angVsapuCmMsoNDAzLrhYW" class="tl-year">2020</div>
-          <div data-page-node-id="AGAkst5MHck5YtjkYBCFpp" class="tl-body">
-            <h4 data-page-node-id="e62Mc8ryuz7ca4iBNEJdsR" class="tl-name">动于野长于斯<span data-page-node-id="sV2LWBf3Bb0CSELCRHTD6h" class="tl-en">Move in the Wild, Grow Here</span></h4>
-            <p data-page-node-id="E1xNnmhYYfSuaH6fz3E6FR" class="tl-sub">动于野长于斯<span data-page-node-id="p9XCZqnen84Pf6e2Huo7A6" class="tl-sub-en">Move in the wild, grow here</span></p>
-            <div data-page-node-id="JZIDC8k9cbOLzAcVXrkOtl" class="tl-boards">
-              <figure data-page-node-id="HfgcjsUWXM9CAHS1J3YtDf" class="tl-fig"><img data-page-node-id="R94tLlyTKlIChizqhpgKvI" src="assets/competition/dongyuye-1.jpg" alt="board 1" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="fAZ2sGu5R8D4MxoaVKwC0n">图版 1<span data-page-node-id="Lle1nlEGLH0WwmFvLfvQHH" class="cap-en">Board 1</span></figcaption></figure>
-              <figure data-page-node-id="hl5pepSnFUGrlugzbJbjsL" class="tl-fig"><img data-page-node-id="bmL1YV74EsB9euKmTvrAXZ" src="assets/competition/dongyuye-2.jpg" alt="board 2" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="DCW9wdPwe8WNUFIs7oFF6X">图版 2<span data-page-node-id="60D2CNW1FzFP80VmAm76LB" class="cap-en">Board 2</span></figcaption></figure>
-              <figure data-page-node-id="LJW2jA4PzAM4WzS97Yr7ok" class="tl-fig"><img data-page-node-id="O5hBhY7mGWYpBHajsK3dNT" src="assets/competition/dongyuye-3.jpg" alt="board 3" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="nJwKjZWjioghuglWCWiqGC">图版 3<span data-page-node-id="ozmwBkda0C6flpBOLn2up1" class="cap-en">Board 3</span></figcaption></figure>
-              <figure data-page-node-id="CAgRObi914JCwczFVzhQ0F" class="tl-fig"><img data-page-node-id="KYEipOLYYdzHK93cyyq6cQ" src="assets/competition/dongyuye-4.jpg" alt="board 4" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="a2tRb7vDpmeA8OgwQs68yl">图版 4<span data-page-node-id="1qfJk8EBN0gGSEFhhdGLRM" class="cap-en">Board 4</span></figcaption></figure>
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2020</div>
+          <div class="tl-body">
+            <h4 class="tl-name">遇见<span class="tl-en">A Boundless Encounter</span></h4>
+            <p class="tl-sub">竞赛 · 团队 · 上海 / 巴黎<span class="tl-sub-en">Competition · Team · Shanghai / Paris</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/yujian-1.jpg" alt="遇见 图版 1 / A Boundless Encounter board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/yujian-2.jpg" alt="遇见 图版 2 / A Boundless Encounter board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/yujian-3.jpg" alt="遇见 图版 3 / A Boundless Encounter board 3" loading="lazy" width="1920" height="1356"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
             </div>
           </div>
         </div>
 
-        <div data-page-node-id="l5btTzRbVGJzr1MnHR6JaR" class="tl-item" id="tl-qcity">
-          <span data-page-node-id="788YbuGB5ENQ2xhuOKHwXY" class="tl-marker"></span>
-          <div data-page-node-id="TFMoNWs7j2DsNdFzMRIJSS" class="tl-year">2021</div>
-          <div data-page-node-id="Pz9TAQJhFqZiD7bmR0EvXF" class="tl-body">
-            <h4 data-page-node-id="fUoBWHLmAGIBA1IfYKJvg7" class="tl-name">城市疗愈所<span data-page-node-id="H1Sig2kvXlDb30MUiKJB48" class="tl-en">Urban Healing</span></h4>
-            <p data-page-node-id="4zZ7krMCv9WARAI6ruARuM" class="tl-sub">Q-CITY · 唐山<span data-page-node-id="BQvElmQJdWT8zDzPHxDznQ" class="tl-sub-en">Q-CITY · Tangshan</span></p>
-            <div data-page-node-id="xnmJzD8MBuAeZpFUXpDGFr" class="tl-boards">
-              <figure data-page-node-id="iVJxO2vpvT0xpEXbbJ85D1" class="tl-fig"><img data-page-node-id="BuE4Btk7zCQ7A5dLI97aCA" src="assets/competition/QCITYTANGSHAN1.jpg" alt="Q-CITY Tangshan board 1" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="1rdSwpKxOfewHBfiuBfC5u">图版 1<span data-page-node-id="3ropskmeBRoAyW2B1tC3vM" class="cap-en">Board 1</span></figcaption></figure>
-              <figure data-page-node-id="NLHwJOnT92sf9Yl9MEnASH" class="tl-fig"><img data-page-node-id="iFBCCTsLrs0Jku7HWJCqgs" src="assets/competition/QCITYTANGSHAN2.jpg" alt="Q-CITY Tangshan board 2" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="OwYdAiuzdLQ2tCGx5t3ZmK">图版 2<span data-page-node-id="EdvBKWur3OvbSxRwyliVz6" class="cap-en">Board 2</span></figcaption></figure>
-              <figure data-page-node-id="XHbVV9hLL8y810EHEEXnR8" class="tl-fig"><img data-page-node-id="ssMK84vE0OdG6l4HHELOF0" src="assets/competition/QCITYTANGSHAN3.jpg" alt="Q-CITY Tangshan board 3" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="536wp4SFdYIFs8OwDR9a1v">图版 3<span data-page-node-id="34VMDZXINWkDIYbVQHDngY" class="cap-en">Board 3</span></figcaption></figure>
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2020</div>
+          <div class="tl-body">
+            <h4 class="tl-name">动于野长于斯<span class="tl-en">Move in the Wild, Grow Here</span></h4>
+            <p class="tl-sub">课程设计 · 个人 · 2020–2021<span class="tl-sub-en">Course design · Solo · 2020–2021</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/dongyuye-1.jpg" alt="动于野长于斯 图版 1 / Move in the Wild, Grow Here board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/dongyuye-2.jpg" alt="动于野长于斯 图版 2 / Move in the Wild, Grow Here board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/dongyuye-3.jpg" alt="动于野长于斯 图版 3 / Move in the Wild, Grow Here board 3" loading="lazy" width="1920" height="1356"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/dongyuye-4.jpg" alt="动于野长于斯 图版 4 / Move in the Wild, Grow Here board 4" loading="lazy" width="1920" height="1356"><figcaption>图版 4<span class="cap-en">Board 4</span></figcaption></figure>
             </div>
           </div>
         </div>
 
-        <div data-page-node-id="bP0WNJM5OR1t0R0lZRMMBf" class="tl-item" id="tl-xiyuan">
-          <span data-page-node-id="IVwtKxru4AkCxAOBI52M7R" class="tl-marker"></span>
-          <div data-page-node-id="HCTbkDMLszqJTYDcTD6F7K" class="tl-year">2024</div>
-          <div data-page-node-id="XxmHGApAqPZDEHCCwAH9ak" class="tl-body">
-            <h4 data-page-node-id="kxBE80I3Cdi8FCDFA4O7sn" class="tl-name">溪源 · 林居<span data-page-node-id="7v1ht4EqN3De3eHAhSyqE2" class="tl-en">Xiyuan · Linju</span></h4>
-            <p data-page-node-id="YobcMqGHVl7nAylgmlAdPM" class="tl-sub">溪源 · 林居<span data-page-node-id="glZPTbho55fbmSFhKWeOyP" class="tl-sub-en">Xiyuan · Linju</span></p>
-            <div data-page-node-id="7LNTQgduPzHAsecnlzwONx" class="tl-boards">
-              <figure data-page-node-id="TXG4OOeWkyevtiarll6xe7" class="tl-fig"><img data-page-node-id="tIsop2n8LcexuYCMl36CRv" src="assets/competition/xiyuan-1.jpg" alt="board 1" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="G0kdCBQnCv69pk1DbLj4up">图版 1<span data-page-node-id="sWRmlFhEMPBhcxvRupUf4e" class="cap-en">Board 1</span></figcaption></figure>
-              <figure data-page-node-id="tczgOSPQQSclVs70TMYQFm" class="tl-fig"><img data-page-node-id="F5cXUS0OZK08GgQXu1iOJ0" src="assets/competition/xiyuan-2.jpg" alt="board 2" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="bkplwl95mC4i856ec2We0i">图版 2<span data-page-node-id="sOVfKx4nC2GUjXouVFXVyD" class="cap-en">Board 2</span></figcaption></figure>
-              <figure data-page-node-id="RpWfLz6NnwQhiztR0PWi3X" class="tl-fig"><img data-page-node-id="ZPTa1KB9MpcHr8SLP7TOCG" src="assets/competition/xiyuan-3.jpg" alt="board 3" loading="lazy" width="1920" height="1356"><figcaption data-page-node-id="JGvY93xNeuRWCHFUGhUlGS">图版 3<span data-page-node-id="Lz2S6pOfU0S8PytbUAtHAP" class="cap-en">Board 3</span></figcaption></figure>
+        <div class="tl-item" id="tl-qcity">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2021</div>
+          <div class="tl-body">
+            <h4 class="tl-name">Q-CITY 唐山 · 城市疗愈所<span class="tl-en">Q-CITY Tangshan · Urban Healing</span></h4>
+            <p class="tl-sub">竞赛 · 团队 · 河北唐山<span class="tl-sub-en">Competition · Team · Tangshan, Hebei</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/QCITYTANGSHAN1.jpg" alt="Q-CITY 唐山 · 城市疗愈所 图版 1 / Q-CITY Tangshan · Urban Healing board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/QCITYTANGSHAN2.jpg" alt="Q-CITY 唐山 · 城市疗愈所 图版 2 / Q-CITY Tangshan · Urban Healing board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/QCITYTANGSHAN3.jpg" alt="Q-CITY 唐山 · 城市疗愈所 图版 3 / Q-CITY Tangshan · Urban Healing board 3" loading="lazy" width="1920" height="1356"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
             </div>
           </div>
         </div>
 
-        <div data-page-node-id="qhGig5rynF6ErfGj6yDU7E" class="tl-item">
-          <span data-page-node-id="6bhZazvr5mmjn2leA3ef0p" class="tl-marker"></span>
-          <div data-page-node-id="yJvbtsszGWvjkAqHanoSH0" class="tl-year">2023</div>
-          <div data-page-node-id="zbQmvY2QR6e7c60IyJqS8T" class="tl-body">
-            <h4 data-page-node-id="kpBqWX1AFeFCZNA0egLFhM" class="tl-name">里院外 · 青岛历史街区<span data-page-node-id="7BHeRHk3ZymAbJvuDdOYDs" class="tl-en">Liyuan Wai · Qingdao Historic District</span></h4>
-            <p data-page-node-id="1CUJE1eZHZXYRYBiS50vZh" class="tl-sub">里院外<span data-page-node-id="AeuA7Ed7h6Fc44mcqUngfd" class="tl-sub-en">Liyuan Wai</span></p>
-            <div data-page-node-id="3Ho7Sdt1FXyAR0KBQDq8VD" class="tl-boards">
-              <figure data-page-node-id="dOhflUVAAbdIhbAzX6sdME" class="tl-fig"><img data-page-node-id="gPthIjlCkXUDgFEnedwmBl" src="assets/competition/liyuanwai-01.jpg" alt="board 1" loading="lazy" width="1920" height="1357"><figcaption data-page-node-id="SpcJqjWF5wmFX3FZtK0JJk">图版 1<span data-page-node-id="wUMLVvmDBip1oGJifc8hNq" class="cap-en">Board 1</span></figcaption></figure>
-              <figure data-page-node-id="IyRVDAu39mYlAB0JF0qNPG" class="tl-fig"><img data-page-node-id="413An8sl9YUgUWA8RPF08G" src="assets/competition/liyuanwai-02.jpg" alt="board 2" loading="lazy" width="1920" height="1357"><figcaption data-page-node-id="rcmB0XZtpOzjcacdCZDRp4">图版 2<span data-page-node-id="saUCnrxO8a3ypfQ0yCcCio" class="cap-en">Board 2</span></figcaption></figure>
-              <figure data-page-node-id="0ro60WP95TUGDu3AsVF4R0" class="tl-fig"><img data-page-node-id="6L7O6GCygAx4qHlSlFAQ5h" src="assets/competition/liyuanwai-03.jpg" alt="board 3" loading="lazy" width="1920" height="1357"><figcaption data-page-node-id="1UOw1yhMoFqHAMbNbGHiot">图版 3<span data-page-node-id="9QjSDrqAMNFptoqy1lsC6A" class="cap-en">Board 3</span></figcaption></figure>
-              <figure data-page-node-id="Cu1l3wZAyIG4HuoYV0YPCU" class="tl-fig"><img data-page-node-id="EwptJgTubnrdTxkfgVTRNl" src="assets/competition/liyuanwai-04.jpg" alt="board 4" loading="lazy" width="1920" height="1357"><figcaption data-page-node-id="0YiDLPRIwviGdlpEd3FJD6">图版 4<span data-page-node-id="ABBnCDhS6itXUc3JUwpTCV" class="cap-en">Board 4</span></figcaption></figure>
-              <figure data-page-node-id="i7nCLWAEWyvJAZLlGCkFUW" class="tl-fig"><img data-page-node-id="51E4ynK2DE5v2Xxj2Y8Kl5" src="assets/competition/liyuanwai-05.jpg" alt="board 5" loading="lazy" width="1920" height="1357"><figcaption data-page-node-id="HqauSe1gQZoCaBbxFilexe">图版 5<span data-page-node-id="k7YXDNiE0vWQAgES963gGc" class="cap-en">Board 5</span></figcaption></figure>
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2021</div>
+          <div class="tl-body">
+            <h4 class="tl-name">未来之城<span class="tl-en">Future City</span></h4>
+            <p class="tl-sub">课程设计 · 2 人 · 2021–2022<span class="tl-sub-en">Course design · 2 people · 2021–2022</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/portfolio/future/inner1.jpg" alt="未来之城 图版 1 / Future City board 1" loading="lazy" width="1920" height="1357"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/portfolio/future/inner2.jpg" alt="未来之城 图版 2 / Future City board 2" loading="lazy" width="1920" height="1357"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/portfolio/future/inner3.jpg" alt="未来之城 图版 3 / Future City board 3" loading="lazy" width="1920" height="1357"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
             </div>
           </div>
         </div>
 
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2022</div>
+          <div class="tl-body">
+            <h4 class="tl-name">景龙幼儿园 · 福建<span class="tl-en">Jinglong Kindergarten · Fujian</span></h4>
+            <p class="tl-sub">竞赛 · 个人 · 福建建瓯<span class="tl-sub-en">Competition · Solo · Jian'ou, Fujian</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/kindergarten-1.jpg" alt="景龙幼儿园 · 福建 图版 1 / Jinglong Kindergarten · Fujian board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/kindergarten-2.jpg" alt="景龙幼儿园 · 福建 图版 2 / Jinglong Kindergarten · Fujian board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/kindergarten-3.jpg" alt="景龙幼儿园 · 福建 图版 3 / Jinglong Kindergarten · Fujian board 3" loading="lazy" width="1920" height="1356"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2022</div>
+          <div class="tl-body">
+            <h4 class="tl-name">里院外 · 青岛历史街区<span class="tl-en">Liyuan Wai · Qingdao Historic District</span></h4>
+            <p class="tl-sub">课程设计 · 个人 · 2022–2023<span class="tl-sub-en">Course design · Solo · 2022–2023</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/liyuanwai-01.jpg" alt="里院外 · 青岛历史街区 图版 1 / Liyuan Wai · Qingdao Historic District board 1" loading="lazy" width="1920" height="1357"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/liyuanwai-02.jpg" alt="里院外 · 青岛历史街区 图版 2 / Liyuan Wai · Qingdao Historic District board 2" loading="lazy" width="1920" height="1357"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/liyuanwai-03.jpg" alt="里院外 · 青岛历史街区 图版 3 / Liyuan Wai · Qingdao Historic District board 3" loading="lazy" width="1920" height="1357"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/liyuanwai-04.jpg" alt="里院外 · 青岛历史街区 图版 4 / Liyuan Wai · Qingdao Historic District board 4" loading="lazy" width="1920" height="1357"><figcaption>图版 4<span class="cap-en">Board 4</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/liyuanwai-05.jpg" alt="里院外 · 青岛历史街区 图版 5 / Liyuan Wai · Qingdao Historic District board 5" loading="lazy" width="1920" height="1357"><figcaption>图版 5<span class="cap-en">Board 5</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2023</div>
+          <div class="tl-body">
+            <h4 class="tl-name">栖塘里 · 里仁镇<span class="tl-en">Qitang Li · Liren Town</span></h4>
+            <p class="tl-sub">竞赛 · 个人 · 江西赣州<span class="tl-sub-en">Competition · Solo · Ganzhou, Jiangxi</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/qitangli-1.jpg" alt="栖塘里 · 里仁镇 图版 1 / Qitang Li · Liren Town board 1" loading="lazy" width="1358" height="1920"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/qitangli-2.jpg" alt="栖塘里 · 里仁镇 图版 2 / Qitang Li · Liren Town board 2" loading="lazy" width="1358" height="1920"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/qitangli-3.jpg" alt="栖塘里 · 里仁镇 图版 3 / Qitang Li · Liren Town board 3" loading="lazy" width="1358" height="1920"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2023</div>
+          <div class="tl-body">
+            <h4 class="tl-name">塔 · 园<span class="tl-en">Tower · Garden</span></h4>
+            <p class="tl-sub">竞赛 · 个人 · 安徽碧山 · 2023–2024<span class="tl-sub-en">Competition · Solo · Bishan, Anhui · 2023–2024</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/portfolio/tower/inner1.jpg" alt="塔 · 园 图版 1 / Tower · Garden board 1" loading="lazy" width="1920" height="1357"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/portfolio/tower/inner2.jpg" alt="塔 · 园 图版 2 / Tower · Garden board 2" loading="lazy" width="1920" height="1357"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/portfolio/tower/inner3.jpg" alt="塔 · 园 图版 3 / Tower · Garden board 3" loading="lazy" width="1920" height="1357"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" id="tl-xiyuan">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2024</div>
+          <div class="tl-body">
+            <h4 class="tl-name">溪源 · 林居<span class="tl-en">Xiyuan · Linju</span></h4>
+            <p class="tl-sub">竞赛 · 个人 · 滨水聚落研究<span class="tl-sub-en">Competition · Solo · Riverside settlement study</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/xiyuan-1.jpg" alt="溪源 · 林居 图版 1 / Xiyuan · Linju board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/xiyuan-2.jpg" alt="溪源 · 林居 图版 2 / Xiyuan · Linju board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/xiyuan-3.jpg" alt="溪源 · 林居 图版 3 / Xiyuan · Linju board 3" loading="lazy" width="1920" height="1356"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2024</div>
+          <div class="tl-body">
+            <h4 class="tl-name">幻影游戏 · 卡亚寇依<span class="tl-en">Phantom Games · Kayaköy</span></h4>
+            <p class="tl-sub">竞赛 · 土耳其卡亚寇依古城 · 2024<span class="tl-sub-en">Competition · Kayaköy, Turkey · 2024</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/kayakoy-1.jpg" alt="幻影游戏 · 卡亚寇依 图版 1 / Phantom Games · Kayaköy board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/kayakoy-2.jpg" alt="幻影游戏 · 卡亚寇依 图版 2 / Phantom Games · Kayaköy board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2025</div>
+          <div class="tl-body">
+            <h4 class="tl-name">三角聚落 · 光绿穹庐<span class="tl-en">Triangle Settlement · Light Green Dome</span></h4>
+            <p class="tl-sub">竞赛 · 浙江台州 · 2025<span class="tl-sub-en">Competition · Taizhou, Zhejiang · 2025</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/triangle-1.jpg" alt="三角聚落 · 光绿穹庐 图版 1 / Triangle Settlement · Light Green Dome board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/triangle-2.jpg" alt="三角聚落 · 光绿穹庐 图版 2 / Triangle Settlement · Light Green Dome board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/triangle-3.jpg" alt="三角聚落 · 光绿穹庐 图版 3 / Triangle Settlement · Light Green Dome board 3" loading="lazy" width="1920" height="1356"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2025</div>
+          <div class="tl-body">
+            <h4 class="tl-name">森之盒 · 普里什蒂纳<span class="tl-en">The Box of the Forest</span></h4>
+            <p class="tl-sub">竞赛 · 科索沃普里什蒂纳 · 2025<span class="tl-sub-en">Competition · Pristina, Kosovo · 2025</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/forestbox-1.jpg" alt="森之盒 · 普里什蒂纳 图版 1 / The Box of the Forest board 1" loading="lazy" width="1358" height="1920"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/forestbox-2.jpg" alt="森之盒 · 普里什蒂纳 图版 2 / The Box of the Forest board 2" loading="lazy" width="1358" height="1920"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2025</div>
+          <div class="tl-body">
+            <h4 class="tl-name">舟山历史城市驿站<span class="tl-en">Zhoushan Historic City Station</span></h4>
+            <p class="tl-sub">竞赛 · 浙江舟山 · 2025<span class="tl-sub-en">Competition · Zhoushan, Zhejiang · 2025</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/zhoushan-1.jpg" alt="舟山历史城市驿站 图版 1 / Zhoushan Historic City Station board 1" loading="lazy" width="1358" height="1920"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

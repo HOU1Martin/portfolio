@@ -1,6 +1,6 @@
 # DESIGN.md — Martin Hou 个人网站（多视图单文件 SPA · 英文为主）
 
-> AI 可读的设计系统规范。本文件约束单文件 `index.html`（3343 行）的视觉与交互，所有数值精确、与现有网页一致，可直接被 Cursor / Claude Code / Google Stitch 等代理消费。
+> AI 可读的设计系统规范。本文件约束单文件 `index.html`（3464 行）的视觉与交互，所有数值精确、与现有网页一致，可直接被 Cursor / Claude Code / Google Stitch 等代理消费。
 > 本文件已于 2026-12-03 依据 `index.html` 现状**完整对齐重写**：view 清单、组件、配色、字体、动效、页脚、文案均取自实际代码。
 > 色调气质参考：`Apple`（留白克制）+ `Airbnb`（人文暖调），不复制其品牌 / Logo / 文案；交互骨架仅借 `portfolio-itom` 的「卡片 → 详情」思路。
 > 用户硬约束：纯静态单文件 HTML（style+script 内联，GSAP 为唯一外链 JS）、移动端严禁横向滚动、内容只来自简历 / 确认补充、无科技感、禁套话、英文为主（仅一级标题保留中文）。
@@ -286,10 +286,14 @@ body.home-active nav .nav-links button::after{ background:var(--ink); }
 .honors li{ list-style:none; font-size:13.5px; color:var(--ink-soft); position:relative; padding-left:16px; }
 .honors li::before{ content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--terra); }
 .works-timeline .tl-track{ position:relative; }
-.tl-item{ position:relative; padding:20px 0 40px; }
-.tl-year{ font-family:var(--serif); font-size:20px; color:var(--terra); font-weight:600; }
-.tl-name{ font-family:var(--serif); font-size:23px; font-weight:600; }
-.tl-fig img{ border-radius:4px; border:1px solid var(--line-2); width:100%; aspect-ratio:4/3; object-fit:cover; }  /* 缩略图偏小，按需再缩 */
+.tl-item{ position:relative; display:grid; grid-template-columns:92px 1fr; gap:28px; padding:0 0 36px; }
+.tl-year{ font-family:var(--serif); font-size:22px; color:var(--terra); font-weight:600; text-align:right; }
+.tl-name{ font-family:var(--serif-cn); font-size:18px; font-weight:600; }
+.tl-sub{ font-family:var(--serif); font-style:italic; font-size:14px; color:var(--muted); margin-bottom:10px; }
+/* 缩略图：等高不等宽，完整图版不裁切（14 件作品 / 40 图版，年份升序） */
+.tl-boards{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+.tl-fig img{ height:62px; width:auto; display:block; }        /* 移动端 50px */
+.tl-fig figcaption{ font-size:8px; padding:3px 5px 4px; }      /* cap-en 7px, block */
 
 /* ============ CONTACT ============ */
 #view-contact .wrap{ text-align:center; padding-top:6vh; }
