@@ -27,3 +27,7 @@ _*.html
 _*.py
 _*.png
 _*.jpg
+
+# ---- 平台发布产物 ----
+*.genie
+.wbapp_*
