@@ -71,6 +71,22 @@
   }
   .guard-tip.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
   .guard-tip .en{display:block;font-size:10px;letter-spacing:.3px;opacity:.58;margin-top:3px}
+
+  /* ---------- 图片水印 WATERMARK ----------
+     压在右下角，极淡：深色半透明底 + 细白字，浅色与深色照片上都不糊。
+     水印是渲染层的一部分，所以「截屏」也会一起截进去；只有直接拿原始图片 URL 才能绕过。 */
+  .sel-img,.ph-img,.gm-cell{position:relative}
+  .wm-box{position:relative;display:block}
+  .sel-img::after,.ph-img::after,.gm-cell::after,.wm-box::after{
+    content:'MARTIN HOU';
+    position:absolute;right:9px;bottom:8px;z-index:3;
+    padding:2px 5px 1px;border-radius:2px;
+    font-family:var(--sans);font-size:7.5px;font-weight:300;
+    letter-spacing:1.6px;line-height:1;white-space:nowrap;
+    color:rgba(255,255,255,.9);background:rgba(24,20,17,.3);
+    -webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);
+    pointer-events:none;user-select:none;-webkit-user-select:none;
+  }
   a{color:inherit;text-decoration:none}
   button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
 
@@ -3307,6 +3323,19 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
   document.addEventListener('dragstart',function(e){
     if(e.target && e.target.tagName==='IMG') e.preventDefault();
   },true);
+
+  // 水印：正文大图是 .pd-figs 的直接子元素，flex 列向堆叠，包一层 wm-box 供 ::after 定位。
+  // wm-box 为 block + 宽度撑满，图片仍 100% 宽，排版与原来完全一致。
+  (function markFigures(){
+    var imgs=document.querySelectorAll('.pd-figs > img'), i, im, box;
+    for(i=0;i<imgs.length;i++){
+      im=imgs[i];
+      box=document.createElement('span');
+      box.className='wm-box';
+      im.parentNode.insertBefore(box,im);
+      box.appendChild(im);
+    }
+  })();
 })();
 </script>
 
