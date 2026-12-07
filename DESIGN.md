@@ -1,6 +1,6 @@
 # DESIGN.md — Martin Hou 个人网站（多视图单文件 SPA · 英文为主）
 
-> AI 可读的设计系统规范。本文件约束单文件 `index.html`（3464 行）的视觉与交互，所有数值精确、与现有网页一致，可直接被 Cursor / Claude Code / Google Stitch 等代理消费。
+> AI 可读的设计系统规范。本文件约束单文件 `index.html`（3504 行）的视觉与交互，所有数值精确、与现有网页一致，可直接被 Cursor / Claude Code / Google Stitch 等代理消费。
 > 本文件已于 2026-12-03 依据 `index.html` 现状**完整对齐重写**：view 清单、组件、配色、字体、动效、页脚、文案均取自实际代码。
 > 色调气质参考：`Apple`（留白克制）+ `Airbnb`（人文暖调），不复制其品牌 / Logo / 文案；交互骨架仅借 `portfolio-itom` 的「卡片 → 详情」思路。
 > 用户硬约束：纯静态单文件 HTML（style+script 内联，GSAP 为唯一外链 JS）、移动端严禁横向滚动、内容只来自简历 / 确认补充、无科技感、禁套话、英文为主（仅一级标题保留中文）。
@@ -294,6 +294,14 @@ body.home-active nav .nav-links button::after{ background:var(--ink); }
 .tl-boards{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
 .tl-fig img{ height:62px; width:auto; display:block; }        /* 移动端 50px */
 .tl-fig figcaption{ font-size:8px; padding:3px 5px 4px; }      /* cap-en 7px, block */
+.tl-year em{ display:block; font-size:11.5px; font-style:italic; font-weight:400; color:var(--muted); margin-top:2px; } /* 跨年：2019 + –2020 */
+.tl-name a{ color:inherit; border-bottom:1px solid transparent; transition:color .25s,border-color .25s; }              /* 名称即详情页入口 */
+.tl-name a:hover{ color:var(--terra); border-bottom-color:rgba(166,90,58,.3); }
+.tl-item.tl-hit{ background-color:rgba(166,90,58,.075); box-shadow:inset 3px 0 0 rgba(166,90,58,.45); }                 /* 跳转落点提示，2.4s 褪去 */
+
+/* 跳转：作品页竞赛卡 → go('awards') → 620ms 后落位（超过 curtain 420ms 与 revealFirstScreen 的 rAF）。
+   落点用 offsetTop 链累加（getBoundingClientRect 会被 .reveal 的 translateY 带偏），再 y-100 让开 78px 导航。
+   .tl-fig 不在 REVEAL_SEL 里：40 张缩略图逐个渐显曾与 revealFirstScreen 抢时序，整批停在 opacity:0。 */
 
 /* ============ CONTACT ============ */
 #view-contact .wrap{ text-align:center; padding-top:6vh; }

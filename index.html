@@ -1017,6 +1017,13 @@
   .tl-fig{background:var(--paper-2);border:1px solid var(--line-2);border-radius:3px;overflow:hidden}
   .tl-fig img{height:62px;width:auto;display:block} /* 等高缩略：完整图版不裁切 */
   .tl-fig figcaption{font-size:8px;color:var(--muted);text-align:center;padding:3px 5px 4px;letter-spacing:.3px;line-height:1.3}
+  .tl-year em{display:block;font-size:11.5px;font-style:italic;font-weight:400;color:var(--muted);letter-spacing:.2px;margin-top:2px}
+  .tl-name a{color:inherit;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+  .tl-name a:hover{color:var(--terra);border-bottom-color:rgba(166,90,58,.3)}
+  .tl-name a:focus-visible{outline:2px solid var(--terra);outline-offset:4px;border-radius:2px}
+  /* 从作品页跳来时的落点提示：一层极淡陶土底色，2.4s 后自然褪去 */
+  .tl-item{transition:background-color .55s var(--ease),box-shadow .55s var(--ease)}
+  .tl-item.tl-hit{background-color:rgba(166,90,58,.075);box-shadow:inset 3px 0 0 rgba(166,90,58,.45)}
   @media(max-width:560px){
     .tl-item{grid-template-columns:60px 1fr;gap:16px;padding-bottom:34px}
     .tl-item::before{left:71px}
@@ -1830,7 +1837,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="Eu99BxuhganTeYvsl3gWKN" class="pd-hero">
       <div data-page-node-id="5S8qgEAfr2e4RqItgccujC" class="ph-img"><img data-page-node-id="TupXde77c4eF9QBjXTdtJW" src="assets/portfolio/tower/cover.jpg" alt="Tower · Garden" loading="lazy" decoding="async" width="1920" height="1357"></div>
       <div data-page-node-id="yBAnWFYMCheVGl76JqSku6">
-        <div data-page-node-id="8FaR8srB6RMd5MB4ZJlbdF" class="pd-kicker">竞赛 · 个人 · 2023–2024<span data-page-node-id="7bbOclWe2UHcTaif0p0rbo" class="k-en">Competition · Solo · 2023–2024</span></div>
+        <div data-page-node-id="8FaR8srB6RMd5MB4ZJlbdF" class="pd-kicker">竞赛 · 个人 · 2024<span class="k-en">Competition · Solo · 2024</span></div>
         <h2 data-page-node-id="9wtgEUkNAply0mjPxBZArd" class="pd-title">塔 · 园<span data-page-node-id="YEFj1ekEToA2a9gX7Ujeb3" class="pd-en">Tower · Garden</span></h2>
         <div data-page-node-id="TLgyrTYVE5nOfHDI4I5jey" class="pd-meta">安徽 · 碧山村<span data-page-node-id="uZ5DezfNx7dea83Td4ilIB" class="meta-en">Bishan village, Anhui</span></div>
         <p data-page-node-id="sDTyGRoclonlrG9hpFaj1V" class="pd-lead"><span data-page-node-id="iX8qrahR0JjHDIERjshAOD" class="lead-zh">为安徽碧山村设计的乡村服务中心，源自“古塔与麦浪”的诗意意象。四水归堂、层叠的廊、不断变化的景，让访客、村民与交流项目在同一片地面上各得其所。</span><span data-page-node-id="33BJFEXNzLid4JWr6oclnP" class="lead-en">A rural service center for Bishan village, born from the poetic image of an old pagoda and wheat waves. Four waters returning to the hall, layered verandas, and shifting views let visitors, villagers, and exchange programs each find their place on one ground.</span></p>
@@ -1853,7 +1860,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="01zOt16aVGVqVpvMWyfyVc" class="pd-hero">
       <div data-page-node-id="3sH0bc4iHa6mGs2lhCcYj9" class="ph-img"><img data-page-node-id="ET7BEqste5EFKWA1aeoBPH" src="assets/portfolio/liyuan/cover.jpg" alt="Liyuan Wai · Qingdao Historic District" loading="lazy" decoding="async" width="1920" height="1357"></div>
       <div data-page-node-id="4rL6gsEHB4wHVSbBxkXToB">
-        <div data-page-node-id="LtjTCmPrJtRcwOtFeTWn0H" class="pd-kicker">课程设计 · 个人 · 2022–2023<span data-page-node-id="RAaPMdQOC4b2lOMwmDDC2C" class="k-en">Course Design · Solo · 2022–2023</span></div>
+        <div data-page-node-id="LtjTCmPrJtRcwOtFeTWn0H" class="pd-kicker">课程设计 · 个人 · 2023<span class="k-en">Course Design · Solo · 2023</span></div>
         <h2 data-page-node-id="I3PFQvNF6it4RR34qIuagx" class="pd-title">里院外 · 青岛历史街区<span data-page-node-id="wZXUV2gtcVm8EZUAHJYYl3" class="pd-en">Liyuan Wai · Qingdao Historic District</span></h2>
         <div data-page-node-id="519AF7qg9XA9DNVhJXBPE3" class="pd-meta">里院外 — 市北区上海路 · 武定路街区<span data-page-node-id="cScPQJAAqtGCv5aeVsfXqX" class="meta-en">Liyuan Wai — Shanghai Rd. &amp; Wuding Rd. Block, Shibei District</span></div>
         <p data-page-node-id="u5nzezTzimi2fHwkANYDAc" class="pd-lead"><span data-page-node-id="l96rbXuMJi45L67j6nhrv3" class="lead-zh">日常生活写着街区的性格。针对青岛市北区上海路与武定路的历史街区，方案把平凡的日常当作场地——里院住居、邻里市集、新旧建筑之间的“景观延伸”——把三个“场景”（赛博朋克夜市、历史日常、春节院落）编织成一条连续的空间剧本。里 / 院 / 外的建筑体系——向内、层叠、向外——既是三个空间区块，也是三种公共性的方式。</span><span data-page-node-id="piTvqURggaMyfnn51cqqjQ" class="lead-en">Daily life writes the character of a city block. For the historical quarter of Shanghai Road and Wuding Road in Qingdao, the proposal reads ordinary everyday life as the site — courtyard homes, neighborhood market, "landscape extension" between old and new buildings — and weaves three "scenes" (cyberpunk night market, historical daily life, spring-festival courtyard) into a continuous spatial script. The architectural system of 里 / 院 / 外 — inward, layered, outward — is at once three spatial blocks and three ways of being public.</span></p>
@@ -1878,7 +1885,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="S9B8bI11sjqcZDLzPqbiD5" class="pd-hero">
       <div data-page-node-id="l1cYEHfmpy24lb3kKwE6U5" class="ph-img"><img data-page-node-id="NH2vT0pFkMwoqSbHaGBzPg" src="assets/competition/QCITYTANGSHAN1.jpg" alt="Q-CITY Tangshan · Urban Healing" loading="lazy" decoding="async" width="1920" height="1356"></div>
       <div data-page-node-id="0myYTqW5F3QARZtCWxiudj">
-        <div data-page-node-id="dn3AvRgKUVgez7WG1nlf0e" class="pd-kicker">竞赛 · 团队 · 2021<span data-page-node-id="ozuBcTE7sZShyuQTw9r6bo" class="k-en">Competition · Team · 2021</span></div>
+        <div data-page-node-id="dn3AvRgKUVgez7WG1nlf0e" class="pd-kicker">竞赛 · 团队 · 2021<span class="k-en">Competition · Team · 2021</span></div>
         <h2 data-page-node-id="8YEXIVMwRBvmHA8NtfLH8F" class="pd-title">Q-CITY 唐山 · 城市疗愈所<span data-page-node-id="NACNbzVnMWfzyVZAtoNXep" class="pd-en">Q-CITY Tangshan · Urban Healing</span></h2>
         <div data-page-node-id="Xqku0qFgLmuiUpQul4IIgz" class="pd-meta">城市疗愈所 — 河北唐山<span data-page-node-id="mhdV4IpYIbXgbAEeye8egn" class="meta-en">Urban Healing — Tangshan, Hebei</span></div>
         <p data-page-node-id="4o9H7uOtB6UbjUlzDrD5cV" class="pd-lead"><span data-page-node-id="YNwxB1SmX3BVilGRLyG4cI" class="lead-zh">为唐山 Q-CITY 国际竞赛做的城市疗愈提案。设计把这座城市受伤的后工业肌理视为一处可以修复的场地，用公共空间、绿意与慢行系统缝合出一条连续的疗愈环，把街区重新连回河流，也连回彼此。</span><span data-page-node-id="HKr8dU3c9vyK5EqWQeBDIJ" class="lead-en">An urban healing proposal for the Q-CITY international competition in Tangshan. The design reads the wounded post-industrial fabric of the city as a site for repair, stitching public space, greenery, and slow-mobility into a continuous healing loop that reconnects neighbourhoods to the river and to one another.</span></p>
@@ -1900,7 +1907,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="Huiceve4wEjAW1D7ifWlgP" class="pd-hero">
       <div data-page-node-id="0UyeKNPdiG15UDSAfwzlVP" class="ph-img"><img data-page-node-id="Y3U3r0HwapPMnwKBApL1hi" src="assets/competition/xiyuan-1.jpg" alt="Xiyuan · Linju" loading="lazy" decoding="async" width="1920" height="1356"></div>
       <div data-page-node-id="HkHPtFgJKqFtwQgxk5naW9">
-        <div data-page-node-id="qDLBTO5Nl9oNfUUHxHhHfm" class="pd-kicker">竞赛 · 个人 · 2024<span data-page-node-id="5XGKsk3MzC8izpPywFFySA" class="k-en">Competition · Solo · 2024</span></div>
+        <div data-page-node-id="qDLBTO5Nl9oNfUUHxHhHfm" class="pd-kicker">竞赛 · 团队 · 2022<span class="k-en">Competition · Team · 2022</span></div>
         <h2 data-page-node-id="HRXQ4lQFISIMQTxkobcEns" class="pd-title">溪源 · 林居<span data-page-node-id="RIo9GINQvMfqz2S14b9RjL" class="pd-en">Xiyuan · Linju</span></h2>
         <div data-page-node-id="XIOgp7INBAhHDx9Ptb6oYL" class="pd-meta">溪源林居 — 滨水聚落研究<span data-page-node-id="YUKYq0j3DuxkjELGlknEhl" class="meta-en">Xiyuan Linju — riverside settlement study</span></div>
         <p data-page-node-id="UbAhHTDSZ1kwxlCQMHGjMY" class="pd-lead"><span data-page-node-id="dBn8VLljqbm9sK2ClDekxI" class="lead-zh">一份探索“居住与水、林相遇”的滨水聚落竞赛方案。溪源（溪边的园）与林居（林中的居）作为一组空间命题：多孔的地面、层叠的台地，以及建造系统与自然系统之间柔和的边界，共同构成一个可居住、低影响的社区。</span><span data-page-node-id="aM8thRbsM6OWF6pZLVMzGv" class="lead-en">A competition entry exploring a riverside settlement where dwelling meets water and forest. Xiyuan (stream garden) and Linju (forest dwelling) are paired as a spatial thesis: porous ground, layered terraces, and a soft edge between built and natural systems shape a liveable, low-impact community.</span></p>
@@ -1922,7 +1929,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="cwTIjTDlkQnm9NPXvnTa3e" class="pd-hero">
       <div data-page-node-id="GHtVxC3PxMYdc2EsX8t4zX" class="ph-img"><img data-page-node-id="RIpCNLwWfUbkjxC3rJwhm4" src="assets/competition/kindergarten-1.jpg" alt="Jinglong Kindergarten" loading="lazy" decoding="async" width="1920" height="1356"></div>
       <div data-page-node-id="M8AAYgr7l7biaLnGWp9ag4">
-        <div data-page-node-id="nsxCr7ydb3pUhmw3GqsbDi" class="pd-kicker">竞赛 · 个人 · 2022<span data-page-node-id="MhTeP0CyxGwNEcyfFy8Mjm" class="k-en">Competition · Solo · 2022</span></div>
+        <div data-page-node-id="nsxCr7ydb3pUhmw3GqsbDi" class="pd-kicker">竞赛 · 个人 · 2022<span class="k-en">Competition · Solo · 2022</span></div>
         <h2 data-page-node-id="x6fdVsQ1LuV01vjn4CRmFM" class="pd-title">景龙幼儿园 · 福建<span data-page-node-id="jPFiVc7WpFGtyzCpuiQ2c8" class="pd-en">Jinglong Kindergarten · Fujian</span></h2>
         <div data-page-node-id="CSCEJOJbH2pfO3Z6RPPmji" class="pd-meta">景龙幼儿园 — 福建建瓯 12 班幼儿园设计<span data-page-node-id="DT7X4pPbMGS3psK9cQCUaA" class="meta-en">Jinglong Kindergarten — 12-class kindergarten, Jian'ou, Fujian</span></div>
         <p data-page-node-id="ocx43eao0oXLtRlDGu3uMD" class="pd-lead"><span data-page-node-id="nZ0dGV2nY6atVQCDWszOSY" class="lead-zh">为福建建瓯设计的 12 班幼儿园方案。设计把闽地村落强烈的肌理——土墙、瓦顶与青山背景——当作需要延续的记忆。低层院落、庭园与连续的廊，把幼儿园织进村庄，柔化教室与院落之间的边界。</span><span data-page-node-id="kBFDS1AIOBpfEJASPQGci9" class="lead-en">A 12-class kindergarten proposal for Jian'ou, Fujian. The design reads the strong Hokkien village fabric — earth walls, tiled roofs, and a green mountain backdrop — as a memory to be carried forward. Low-rise pavilions, courtyard gardens, and a continuous covered corridor weave the daycare into the village, softening the edge between classroom and courtyard.</span></p>
@@ -1944,7 +1951,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="JSeicXXe8QgMI8JRajoLOc" class="pd-hero">
       <div data-page-node-id="rSgSkMdlwnEmxxzhOa5PZR" class="ph-img"><img data-page-node-id="EUv3vGnhgnEwizCT7yuwL5" src="assets/competition/qitangli-1.jpg" alt="Qitang Li · Liren Town" loading="lazy" decoding="async" width="1358" height="1920"></div>
       <div data-page-node-id="ywVevz5C6fo1DYVAsuaAfz">
-        <div data-page-node-id="4mVw7C2XjJYuJV8Ggk5G6l" class="pd-kicker">竞赛 · 个人 · 2023<span data-page-node-id="PmsADjzTZOOnSeHVvP3jCu" class="k-en">Competition · Solo · 2023</span></div>
+        <div data-page-node-id="4mVw7C2XjJYuJV8Ggk5G6l" class="pd-kicker">竞赛 · 个人 · 2026<span class="k-en">Competition · Solo · 2026</span></div>
         <h2 data-page-node-id="jVj6FBylZa0U9ytMqa5Ys6" class="pd-title">栖塘里 · 里仁镇<span data-page-node-id="bLY1NG9GychHkmmSuxz5Af" class="pd-en">Qitang Li · Liren Town</span></h2>
         <div data-page-node-id="lFHOKZABHDoMS6bzhDqLoE" class="pd-meta">栖塘里 — 江西赣州龙南市里仁镇正桂村<span data-page-node-id="jjQwwEHpEb6hdNT9UlhZnw" class="meta-en">Qitang Li — Zhenggui Village, Liren Town, Longnan, Ganzhou, Jiangxi</span></div>
         <p data-page-node-id="Tj27Lz6YUD1N4UN9GD1xlg" class="pd-lead"><span data-page-node-id="ecmev4D318f8fKjwdmlKue" class="lead-zh">以“旅居养老”为模型的里仁镇村落公共空间更新研究。方案把村口的池塘、老榕树与客家围屋院落作为三个锚点——锚定一处敞开的“客厅”、一条慢行的廊道，以及一片层叠的塘边日常，既容纳老年居民，也容纳回来的年轻人。</span><span data-page-node-id="d5fwTJZzsdNOjRbBnRfiCG" class="lead-en">A village public-space renewal study for Liren Town under an elder-care-oriented (旅居养老) model. The scheme reads the village pond, old banyan, and Hakka walled-house courtyard as three anchors — anchoring an open living room, a slow-walking corridor, and a layered pond-edge for daily life that holds both elderly residents and returning younger generations.</span></p>
@@ -1966,7 +1973,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="f4Rd3Mxe8RY423tg31R37w" class="pd-hero">
       <div data-page-node-id="71ed6bFv9CBEK9eqFhLqjH" class="ph-img"><img data-page-node-id="W0SUz8PSuNBHQDg7FPr3nf" src="assets/competition/yujian-1.jpg" alt="遇见 · A Boundless Encounter" loading="lazy" decoding="async" width="1920" height="1356"></div>
       <div data-page-node-id="iRSDXyn32dfqhRr6jNjoBj">
-        <div data-page-node-id="P75OnFUPtBK7SzfPa6jSHi" class="pd-kicker">竞赛 · 团队 · 2020<span data-page-node-id="9lxGosDXTCtvivycvI3mYo" class="k-en">Competition · Team · 2020</span></div>
+        <div data-page-node-id="P75OnFUPtBK7SzfPa6jSHi" class="pd-kicker">竞赛 · 团队 · 2020<span class="k-en">Competition · Team · 2020</span></div>
         <h2 data-page-node-id="TFBQlDpzTBlApyK8ZD7vzx" class="pd-title">遇见<span data-page-node-id="sLRBoHnDd3xZdJp7ztlXXz" class="pd-en">A Boundless Encounter</span></h2>
         <div data-page-node-id="o8MiUKDDnDkFqRO0vKqITy" class="pd-meta">遇见 — 上海 · 巴黎，9000 公里之隔，同一个画面<span data-page-node-id="OV9QAnKBGaAtb4foblgVGV" class="meta-en">Yujian — Shanghai · Paris, 9000 km apart, one frame</span></div>
         <p data-page-node-id="e5ugp4qMCD4AJ9GRAtrRex" class="pd-lead"><span data-page-node-id="T2wFrCkym7FTRu00u69HJb" class="lead-zh">在震后的城市里,口罩悄悄拉开了人与人之间的安全距离。作品以 9000 km 之外的上海与巴黎为对照,在街区中置入一面可倾诉的镜面装置,把普通的擦肩变成一次诗意的相遇。人们停下,开口,透过镜面看见自己也看见彼此,在封锁的日子里重新找回打招呼的勇气。</span><span data-page-node-id="QFggA31FdBTLo6mvWwi0oj" class="lead-en">In a post-earthquake city, masks quietly opened a safe distance between people. Set against Shanghai and Paris, 9,000 km apart, the work places a mirror installation in the block where people can confide — turning an ordinary passing-by into a poetic encounter. People stop, speak, and through the mirror see themselves and one another, regaining the courage to say hello in locked-down days.</span></p>
@@ -1988,7 +1995,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="Rx3U4Pd58LZs0bNDKrDtgy" class="pd-hero">
       <div data-page-node-id="nQqN78CvMkw7JDc6oQ7ySC" class="ph-img"><img data-page-node-id="yoK1buGmjn99Ti5w2uhEsW" src="assets/competition/kayakoy-1.jpg" alt="Phantom Games · Kayakoy Ghost Town" loading="lazy" decoding="async" width="1920" height="1356"></div>
       <div data-page-node-id="R8pilFBf8meMssswjZxO5S">
-        <div data-page-node-id="mzzqfs5WUVvtF3vPeaqjt0" class="pd-kicker">竞赛 · 2024<span data-page-node-id="IeYojmw6DFa0CEggSCnUO5" class="k-en">Competition · 2024</span></div>
+        <div data-page-node-id="mzzqfs5WUVvtF3vPeaqjt0" class="pd-kicker">课程设计 · 团队 · 2024<span class="k-en">Course Design · Team · 2024</span></div>
         <h2 data-page-node-id="Xqqi5owl1u4yKWIDE1cQJJ" class="pd-title">幻影游戏 · 时间梦境中的交互韵律<span data-page-node-id="gJaHh0WdF9mPqHc2SIFCFB" class="pd-en">Phantom Games, Interactive Rhymes in the Time Dream</span></h2>
         <div data-page-node-id="ilhXHgmTP3e7kRkunUKzaV" class="pd-meta">土耳其 · 卡亚寇依古城露天博物馆<span data-page-node-id="L1R7kO1kfefa4bKqdBWXpy" class="meta-en">Kayaköy Ghost Town Open Air Museum, Turkey</span></div>
         <p data-page-node-id="AOnADcDpSq0zYEmqZBAwy8" class="pd-lead"><span data-page-node-id="yuHNuuh0fjwDil38ZIqki5" class="lead-zh">卡亚寇依是一座被时间搁置的希腊人古城。我们没有把它修回从前，而是让“幽灵”成为参观的线索：在旧教堂与主教宅邸的遗址上，用轻介入的构筑与透明材料托住残墙；把路线交给 Grasshopper 从旧路网中重新生成；再让游客用手机在废墟里“听见”过去——一个小女孩的幽灵带你穿过四个章节，从旧日的吟游诗人，一直走到新的生活。真实与虚拟在同一块地面上叠印，废墟因此重新有了呼吸。</span><span data-page-node-id="9ufpDCJljjp0eeo65MdbWC" class="lead-en">Kayaköy is a Greek ghost town left behind by time. Rather than restore it to what it once was, we let the ghost become the guide: on the ruins of the upper church and the bishop’s house, light structures and translucent materials hold the broken walls; the route is regenerated by a Grasshopper algorithm from the old road network; and visitors use a phone to hear the past inside the ruins — a little girl’s ghost leads them through four chapters, from the old bards to a new life. Real and virtual print onto the same ground, and the ruin begins to breathe again.</span></p>
@@ -2009,7 +2016,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="XKCHlxp1lS5IcxGcUVl3fn" class="pd-hero">
       <div data-page-node-id="0bKZD0fU49cIx236ISuyP3" class="ph-img"><img data-page-node-id="rIXCMunJXmUYSBnjh3i3Hs" src="assets/competition/triangle-1.jpg" alt="Triangle Settlement · Light Green Dome" loading="lazy" decoding="async" width="1920" height="1356"></div>
       <div data-page-node-id="FN5mZDFGJDUVCg1QOJwBqa">
-        <div data-page-node-id="TKopymvuDxVD8A3wZ7nQTF" class="pd-kicker">竞赛 · 2025<span data-page-node-id="jgOBFQBWzilycJFkMkVAyy" class="k-en">Competition · 2025</span></div>
+        <div data-page-node-id="TKopymvuDxVD8A3wZ7nQTF" class="pd-kicker">竞赛 · 2025<span class="k-en">Competition · 2025</span></div>
         <h2 data-page-node-id="kNq6Iyce0lU7HQkSMi6cgB" class="pd-title">三角聚落 · 光绿穹庐<span data-page-node-id="WBcq66wA27mSrML5KRsWoo" class="pd-en">Triangle Settlement · Light Green Dome</span></h2>
         <div data-page-node-id="QRHdh4E4ysAE2dqGannnHq" class="pd-meta">浙江 · 台州 — 可持续生态农业展览馆设计<span data-page-node-id="7VwAbESqU1wonxcrnSW8hi" class="meta-en">Sustainable ecological agriculture exhibition hall, Taizhou, Zhejiang</span></div>
         <p data-page-node-id="guhEYmGqUeGOlOGOEVdw2b" class="pd-lead"><span data-page-node-id="wzTVBLLgxuz9wN9I1eEYl4" class="lead-zh">一座为浙江台州做的生态农业展览馆。三角木构架像田里的棚架一样成组生长，形成的是聚落，而不是一栋楼；屋面的光伏、檐下的集水、廊间的通风，把“风、水、光”三套系统写进构造本身。设计里还有一套属于农业的词汇——调、塔、管、扇、口、池、滴、灌、喷、叶、泵、渠，十二个动作对应十二种构件，让建筑像一套可拆装、可生长的农具。</span><span data-page-node-id="XRhQZCk68vzdHOuSfPoq6s" class="lead-en">An ecological agriculture exhibition hall for Taizhou, Zhejiang. Triangular timber frames grow in groups like field trellises, forming a settlement rather than a building; rooftop photovoltaics, eave-level water collection, and corridor ventilation write three systems — wind, water, light — into the construction itself. The design also builds a vocabulary of agriculture: regulate, tower, pipe, fan, opening, pond, drip, irrigate, spray, leaf, pump, channel — twelve verbs for twelve components, so the building works like a set of tools that can be taken apart and grown.</span></p>
@@ -2031,7 +2038,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="baauKyLmCCXERE6WVIcaEW" class="pd-hero">
       <div data-page-node-id="DHyZmEviSGWeVEtgFIw828" class="ph-img"><img data-page-node-id="PhzvfAUTrB6RAGsnI9KDOC" src="assets/competition/forestbox-1.jpg" alt="The Box of the Forest" loading="lazy" decoding="async" width="1358" height="1920"></div>
       <div data-page-node-id="TfcHVWok0aAO1DGiGdtWPk">
-        <div data-page-node-id="LAej1XX4nED7BFs7qRVwoG" class="pd-kicker">竞赛 · 2025<span data-page-node-id="WiNqqAIaoGLMAZq0WUkqdn" class="k-en">Competition · 2025</span></div>
+        <div data-page-node-id="LAej1XX4nED7BFs7qRVwoG" class="pd-kicker">竞赛 · 团队 · 2025<span class="k-en">Competition · Team · 2025</span></div>
         <h2 data-page-node-id="BI7IH8KYYf6ICY6gk4EFiR" class="pd-title">森之盒 · 普里什蒂纳<span data-page-node-id="e89bxCeQiYQplRpkPUVAJN" class="pd-en">The Box of the Forest</span></h2>
         <div data-page-node-id="UlFpDbJNenGKfUavoKX7hH" class="pd-meta">科索沃 · 普里什蒂纳 科洛维采社区 — 幼儿园概念设计<span data-page-node-id="0egNdeRZqXIRfUU1lWrVxC" class="meta-en">Kolovice neighbourhood kindergarten concept design, Pristina, Kosovo</span></div>
         <p data-page-node-id="wUYxfCbFcFzIfLAqVoLkwj" class="pd-lead"><span data-page-node-id="CsCLQYllwEdEHPmFYV4LJY" class="lead-zh">为普里什蒂纳科洛维采社区设计的幼儿园。场地是一片有坡的林子，于是我们把建筑拆成几个盒子，顺着坡势放进去：斜坡营建、平整露台、盒子嵌入屋顶；盒子之间的缝隙留给孩子跑动，也留给树继续生长。绿色也不只是屋顶上的草，它被拆成一套策略——绿带嵌入、空间离散、风与光的通路，让每个班都能摸到土、看到天。</span><span data-page-node-id="d2A67TlFA8Y8JHdynE7LoK" class="lead-en">A kindergarten for the Kolovice neighbourhood in Pristina. The site is a wooded slope, so the building is broken into boxes and set down along the contour: building on the incline, levelling terraces, tucking boxes into the roof — the gaps between them left for children to run through, and for the trees to keep growing. Green is not just grass on a roof but a set of strategies — embedded green belts, dispersed volumes, paths for wind and light — so that every classroom can touch soil and see sky.</span></p>
@@ -2052,7 +2059,7 @@ SELECTED FROM THE PORTFOLIO</p>
     <div data-page-node-id="6Qd4XQ0wEoDGz7L75edGyS" class="pd-hero">
       <div data-page-node-id="hLXZmOdaYqzLjDOhBD85fj" class="ph-img"><img data-page-node-id="QTSAtLJp19fHDlBe7QtV11" src="assets/competition/zhoushan-1.jpg" alt="Zhoushan Historic City Station" loading="lazy" decoding="async" width="1358" height="1920"></div>
       <div data-page-node-id="p9sUzAkTuixJwnwgjR5xHN">
-        <div data-page-node-id="6SADFbwP3AmRJcS4ChsTJy" class="pd-kicker">竞赛 · 2025<span data-page-node-id="KcOUE4ppTa3S9FDpQp3nxD" class="k-en">Competition · 2025</span></div>
+        <div data-page-node-id="6SADFbwP3AmRJcS4ChsTJy" class="pd-kicker">竞赛 · 团队 · 2025<span class="k-en">Competition · Team · 2025</span></div>
         <h2 data-page-node-id="7NjWzde9x6FOjrjMybvI9G" class="pd-title">舟山历史城市驿站<span data-page-node-id="xA1bhIcY1pBe7ZIitpsY1P" class="pd-en">Zhoushan Historic City Station</span></h2>
         <div data-page-node-id="JOEOW95uNYeU13f4PgwnK5" class="pd-meta">浙江 · 舟山 — 历史城市驿站设计<span data-page-node-id="F2icCoqAYLJ5awbjcNQVEM" class="meta-en">Historic city station, Zhoushan, Zhejiang</span></div>
         <p data-page-node-id="ymeTkWgk10pgr0ATWm4nul" class="pd-lead"><span data-page-node-id="Cd5p7XDhTFwimDlpOxb9V3" class="lead-zh">舟山的一处“驿站”——不是让人赶路的地方，而是让人停下来的地方。几片清水混凝土的墙在水平面上轻轻抬起，把海、天与远山切成条状的画面；一条窄缝把光收进来，人在里面走，影子跟着走。展厅、服务中心与驿站沿着水岸排开，安静得像一块被放在岸边的石头。</span><span data-page-node-id="LvnxGNMJyTKlGcCEuVGtsU" class="lead-en">A station in Zhoushan — not a place to hurry through, but a place to stop. A few fair-faced concrete walls lift lightly off the water, slicing sea, sky, and distant hills into horizontal bands; a narrow slit gathers the light, and as you walk, your shadow walks with you. Exhibition hall, service centre, and station line the waterfront, quiet as a stone set down on the shore.</span></p>
@@ -2165,12 +2172,12 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
       <h3 data-page-node-id="P4GBn9YdAbCFSmHrV6bpZj" class="tl-title">获奖作品时间线</h3>
       <p data-page-node-id="3AjDr9ndvCDqdv9EtfU6of" class="sec-sub"><span data-page-node-id="IuhjDBq5FwyC6V70EEklqB" class="sub-zh">全部作品图版按时间顺序排列</span><span data-page-node-id="rCjyLMwDBnNBzRavN7Qpwm" class="sub-en">All works and their boards, in chronological order </span></p>
       <div data-page-node-id="y49yHAbejoji0FWDFO2DbX" class="tl-track">
-        <div class="tl-item">
+        <div class="tl-item" id="tl-work-1">
           <span class="tl-marker"></span>
-          <div class="tl-year">2019</div>
+          <div class="tl-year">2019<em>–2020</em></div>
           <div class="tl-body">
-            <h4 class="tl-name">浮山社区图书馆<span class="tl-en">Fushan Community Library</span></h4>
-            <p class="tl-sub">课程设计 · 个人 · 2019–2020<span class="tl-sub-en">Course design · Solo · 2019–2020</span></p>
+            <h4 class="tl-name"><a href="#work/1">浮山社区图书馆<span class="tl-en">Fushan Community Library</span></a></h4>
+            <p class="tl-sub">课程设计 · 个人<span class="tl-sub-en">Course design · Solo</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/library-1.jpg" alt="浮山社区图书馆 图版 1 / Fushan Community Library board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
               <figure class="tl-fig"><img src="assets/competition/library-2.jpg" alt="浮山社区图书馆 图版 2 / Fushan Community Library board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
@@ -2178,11 +2185,11 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-comp-5">
           <span class="tl-marker"></span>
           <div class="tl-year">2020</div>
           <div class="tl-body">
-            <h4 class="tl-name">遇见<span class="tl-en">A Boundless Encounter</span></h4>
+            <h4 class="tl-name"><a href="#comp/5">遇见<span class="tl-en">A Boundless Encounter</span></a></h4>
             <p class="tl-sub">竞赛 · 团队 · 上海 / 巴黎<span class="tl-sub-en">Competition · Team · Shanghai / Paris</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/yujian-1.jpg" alt="遇见 图版 1 / A Boundless Encounter board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
@@ -2192,12 +2199,12 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-work-2">
           <span class="tl-marker"></span>
-          <div class="tl-year">2020</div>
+          <div class="tl-year">2020<em>–2021</em></div>
           <div class="tl-body">
-            <h4 class="tl-name">动于野长于斯<span class="tl-en">Move in the Wild, Grow Here</span></h4>
-            <p class="tl-sub">课程设计 · 个人 · 2020–2021<span class="tl-sub-en">Course design · Solo · 2020–2021</span></p>
+            <h4 class="tl-name"><a href="#work/2">动于野长于斯<span class="tl-en">Move in the Wild, Grow Here</span></a></h4>
+            <p class="tl-sub">课程设计 · 个人<span class="tl-sub-en">Course design · Solo</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/dongyuye-1.jpg" alt="动于野长于斯 图版 1 / Move in the Wild, Grow Here board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
               <figure class="tl-fig"><img src="assets/competition/dongyuye-2.jpg" alt="动于野长于斯 图版 2 / Move in the Wild, Grow Here board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
@@ -2207,11 +2214,11 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item" id="tl-qcity">
+        <div class="tl-item" id="tl-comp-1">
           <span class="tl-marker"></span>
           <div class="tl-year">2021</div>
           <div class="tl-body">
-            <h4 class="tl-name">Q-CITY 唐山 · 城市疗愈所<span class="tl-en">Q-CITY Tangshan · Urban Healing</span></h4>
+            <h4 class="tl-name"><a href="#comp/1">Q-CITY 唐山 · 城市疗愈所<span class="tl-en">Q-CITY Tangshan · Urban Healing</span></a></h4>
             <p class="tl-sub">竞赛 · 团队 · 河北唐山<span class="tl-sub-en">Competition · Team · Tangshan, Hebei</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/QCITYTANGSHAN1.jpg" alt="Q-CITY 唐山 · 城市疗愈所 图版 1 / Q-CITY Tangshan · Urban Healing board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
@@ -2221,12 +2228,12 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-work-3">
           <span class="tl-marker"></span>
-          <div class="tl-year">2021</div>
+          <div class="tl-year">2021<em>–2022</em></div>
           <div class="tl-body">
-            <h4 class="tl-name">未来之城<span class="tl-en">Future City</span></h4>
-            <p class="tl-sub">课程设计 · 2 人 · 2021–2022<span class="tl-sub-en">Course design · 2 people · 2021–2022</span></p>
+            <h4 class="tl-name"><a href="#work/3">未来之城<span class="tl-en">Future City</span></a></h4>
+            <p class="tl-sub">课程设计 · 2 人 · 青岛港<span class="tl-sub-en">Course design · 2 people · Qingdao port</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/portfolio/future/inner1.jpg" alt="未来之城 图版 1 / Future City board 1" loading="lazy" width="1920" height="1357"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
               <figure class="tl-fig"><img src="assets/portfolio/future/inner2.jpg" alt="未来之城 图版 2 / Future City board 2" loading="lazy" width="1920" height="1357"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
@@ -2235,11 +2242,11 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-comp-3">
           <span class="tl-marker"></span>
           <div class="tl-year">2022</div>
           <div class="tl-body">
-            <h4 class="tl-name">景龙幼儿园 · 福建<span class="tl-en">Jinglong Kindergarten · Fujian</span></h4>
+            <h4 class="tl-name"><a href="#comp/3">景龙幼儿园 · 福建<span class="tl-en">Jinglong Kindergarten · Fujian</span></a></h4>
             <p class="tl-sub">竞赛 · 个人 · 福建建瓯<span class="tl-sub-en">Competition · Solo · Jian'ou, Fujian</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/kindergarten-1.jpg" alt="景龙幼儿园 · 福建 图版 1 / Jinglong Kindergarten · Fujian board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
@@ -2249,12 +2256,26 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-comp-2">
           <span class="tl-marker"></span>
           <div class="tl-year">2022</div>
           <div class="tl-body">
-            <h4 class="tl-name">里院外 · 青岛历史街区<span class="tl-en">Liyuan Wai · Qingdao Historic District</span></h4>
-            <p class="tl-sub">课程设计 · 个人 · 2022–2023<span class="tl-sub-en">Course design · Solo · 2022–2023</span></p>
+            <h4 class="tl-name"><a href="#comp/2">溪源 · 林居<span class="tl-en">Xiyuan · Linju</span></a></h4>
+            <p class="tl-sub">竞赛 · 团队 · 滨水聚落研究<span class="tl-sub-en">Competition · Team · Riverside settlement study</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/xiyuan-1.jpg" alt="溪源 · 林居 图版 1 / Xiyuan · Linju board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/xiyuan-2.jpg" alt="溪源 · 林居 图版 2 / Xiyuan · Linju board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/xiyuan-3.jpg" alt="溪源 · 林居 图版 3 / Xiyuan · Linju board 3" loading="lazy" width="1920" height="1356"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" id="tl-work-5">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2023</div>
+          <div class="tl-body">
+            <h4 class="tl-name"><a href="#work/5">里院外 · 青岛历史街区<span class="tl-en">Liyuan Wai · Qingdao Historic District</span></a></h4>
+            <p class="tl-sub">课程设计 · 个人 · 上海路 / 武定路<span class="tl-sub-en">Course design · Solo · Shanghai Rd. / Wuding Rd.</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/liyuanwai-01.jpg" alt="里院外 · 青岛历史街区 图版 1 / Liyuan Wai · Qingdao Historic District board 1" loading="lazy" width="1920" height="1357"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
               <figure class="tl-fig"><img src="assets/competition/liyuanwai-02.jpg" alt="里院外 · 青岛历史街区 图版 2 / Liyuan Wai · Qingdao Historic District board 2" loading="lazy" width="1920" height="1357"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
@@ -2265,26 +2286,12 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-work-4">
           <span class="tl-marker"></span>
-          <div class="tl-year">2023</div>
+          <div class="tl-year">2024</div>
           <div class="tl-body">
-            <h4 class="tl-name">栖塘里 · 里仁镇<span class="tl-en">Qitang Li · Liren Town</span></h4>
-            <p class="tl-sub">竞赛 · 个人 · 江西赣州<span class="tl-sub-en">Competition · Solo · Ganzhou, Jiangxi</span></p>
-            <div class="tl-boards">
-              <figure class="tl-fig"><img src="assets/competition/qitangli-1.jpg" alt="栖塘里 · 里仁镇 图版 1 / Qitang Li · Liren Town board 1" loading="lazy" width="1358" height="1920"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
-              <figure class="tl-fig"><img src="assets/competition/qitangli-2.jpg" alt="栖塘里 · 里仁镇 图版 2 / Qitang Li · Liren Town board 2" loading="lazy" width="1358" height="1920"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
-              <figure class="tl-fig"><img src="assets/competition/qitangli-3.jpg" alt="栖塘里 · 里仁镇 图版 3 / Qitang Li · Liren Town board 3" loading="lazy" width="1358" height="1920"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
-            </div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <span class="tl-marker"></span>
-          <div class="tl-year">2023</div>
-          <div class="tl-body">
-            <h4 class="tl-name">塔 · 园<span class="tl-en">Tower · Garden</span></h4>
-            <p class="tl-sub">竞赛 · 个人 · 安徽碧山 · 2023–2024<span class="tl-sub-en">Competition · Solo · Bishan, Anhui · 2023–2024</span></p>
+            <h4 class="tl-name"><a href="#work/4">塔 · 园<span class="tl-en">Tower · Garden</span></a></h4>
+            <p class="tl-sub">竞赛 · 个人 · 安徽碧山<span class="tl-sub-en">Competition · Solo · Bishan, Anhui</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/portfolio/tower/inner1.jpg" alt="塔 · 园 图版 1 / Tower · Garden board 1" loading="lazy" width="1920" height="1357"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
               <figure class="tl-fig"><img src="assets/portfolio/tower/inner2.jpg" alt="塔 · 园 图版 2 / Tower · Garden board 2" loading="lazy" width="1920" height="1357"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
@@ -2293,26 +2300,12 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item" id="tl-xiyuan">
+        <div class="tl-item" id="tl-comp-6">
           <span class="tl-marker"></span>
           <div class="tl-year">2024</div>
           <div class="tl-body">
-            <h4 class="tl-name">溪源 · 林居<span class="tl-en">Xiyuan · Linju</span></h4>
-            <p class="tl-sub">竞赛 · 个人 · 滨水聚落研究<span class="tl-sub-en">Competition · Solo · Riverside settlement study</span></p>
-            <div class="tl-boards">
-              <figure class="tl-fig"><img src="assets/competition/xiyuan-1.jpg" alt="溪源 · 林居 图版 1 / Xiyuan · Linju board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
-              <figure class="tl-fig"><img src="assets/competition/xiyuan-2.jpg" alt="溪源 · 林居 图版 2 / Xiyuan · Linju board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
-              <figure class="tl-fig"><img src="assets/competition/xiyuan-3.jpg" alt="溪源 · 林居 图版 3 / Xiyuan · Linju board 3" loading="lazy" width="1920" height="1356"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
-            </div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <span class="tl-marker"></span>
-          <div class="tl-year">2024</div>
-          <div class="tl-body">
-            <h4 class="tl-name">幻影游戏 · 卡亚寇依<span class="tl-en">Phantom Games · Kayaköy</span></h4>
-            <p class="tl-sub">竞赛 · 土耳其卡亚寇依古城 · 2024<span class="tl-sub-en">Competition · Kayaköy, Turkey · 2024</span></p>
+            <h4 class="tl-name"><a href="#comp/6">幻影游戏 · 卡亚寇依<span class="tl-en">Phantom Games · Kayaköy</span></a></h4>
+            <p class="tl-sub">课程设计 · 团队 · 土耳其卡亚寇依<span class="tl-sub-en">Course design · Team · Kayaköy, Turkey</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/kayakoy-1.jpg" alt="幻影游戏 · 卡亚寇依 图版 1 / Phantom Games · Kayaköy board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
               <figure class="tl-fig"><img src="assets/competition/kayakoy-2.jpg" alt="幻影游戏 · 卡亚寇依 图版 2 / Phantom Games · Kayaköy board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
@@ -2320,12 +2313,12 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-comp-7">
           <span class="tl-marker"></span>
           <div class="tl-year">2025</div>
           <div class="tl-body">
-            <h4 class="tl-name">三角聚落 · 光绿穹庐<span class="tl-en">Triangle Settlement · Light Green Dome</span></h4>
-            <p class="tl-sub">竞赛 · 浙江台州 · 2025<span class="tl-sub-en">Competition · Taizhou, Zhejiang · 2025</span></p>
+            <h4 class="tl-name"><a href="#comp/7">三角聚落 · 光绿穹庐<span class="tl-en">Triangle Settlement · Light Green Dome</span></a></h4>
+            <p class="tl-sub">竞赛 · 浙江台州<span class="tl-sub-en">Competition · Taizhou, Zhejiang</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/triangle-1.jpg" alt="三角聚落 · 光绿穹庐 图版 1 / Triangle Settlement · Light Green Dome board 1" loading="lazy" width="1920" height="1356"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
               <figure class="tl-fig"><img src="assets/competition/triangle-2.jpg" alt="三角聚落 · 光绿穹庐 图版 2 / Triangle Settlement · Light Green Dome board 2" loading="lazy" width="1920" height="1356"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
@@ -2334,12 +2327,12 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-comp-8">
           <span class="tl-marker"></span>
           <div class="tl-year">2025</div>
           <div class="tl-body">
-            <h4 class="tl-name">森之盒 · 普里什蒂纳<span class="tl-en">The Box of the Forest</span></h4>
-            <p class="tl-sub">竞赛 · 科索沃普里什蒂纳 · 2025<span class="tl-sub-en">Competition · Pristina, Kosovo · 2025</span></p>
+            <h4 class="tl-name"><a href="#comp/8">森之盒 · 普里什蒂纳<span class="tl-en">The Box of the Forest</span></a></h4>
+            <p class="tl-sub">竞赛 · 团队 · 科索沃普里什蒂纳<span class="tl-sub-en">Competition · Team · Pristina, Kosovo</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/forestbox-1.jpg" alt="森之盒 · 普里什蒂纳 图版 1 / The Box of the Forest board 1" loading="lazy" width="1358" height="1920"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
               <figure class="tl-fig"><img src="assets/competition/forestbox-2.jpg" alt="森之盒 · 普里什蒂纳 图版 2 / The Box of the Forest board 2" loading="lazy" width="1358" height="1920"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
@@ -2347,14 +2340,28 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
           </div>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item" id="tl-comp-9">
           <span class="tl-marker"></span>
           <div class="tl-year">2025</div>
           <div class="tl-body">
-            <h4 class="tl-name">舟山历史城市驿站<span class="tl-en">Zhoushan Historic City Station</span></h4>
-            <p class="tl-sub">竞赛 · 浙江舟山 · 2025<span class="tl-sub-en">Competition · Zhoushan, Zhejiang · 2025</span></p>
+            <h4 class="tl-name"><a href="#comp/9">舟山历史城市驿站<span class="tl-en">Zhoushan Historic City Station</span></a></h4>
+            <p class="tl-sub">竞赛 · 团队 · 浙江舟山<span class="tl-sub-en">Competition · Team · Zhoushan, Zhejiang</span></p>
             <div class="tl-boards">
               <figure class="tl-fig"><img src="assets/competition/zhoushan-1.jpg" alt="舟山历史城市驿站 图版 1 / Zhoushan Historic City Station board 1" loading="lazy" width="1358" height="1920"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" id="tl-comp-4">
+          <span class="tl-marker"></span>
+          <div class="tl-year">2026</div>
+          <div class="tl-body">
+            <h4 class="tl-name"><a href="#comp/4">栖塘里 · 里仁镇<span class="tl-en">Qitang Li · Liren Town</span></a></h4>
+            <p class="tl-sub">竞赛 · 个人 · 江西赣州<span class="tl-sub-en">Competition · Solo · Ganzhou, Jiangxi</span></p>
+            <div class="tl-boards">
+              <figure class="tl-fig"><img src="assets/competition/qitangli-1.jpg" alt="栖塘里 · 里仁镇 图版 1 / Qitang Li · Liren Town board 1" loading="lazy" width="1358" height="1920"><figcaption>图版 1<span class="cap-en">Board 1</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/qitangli-2.jpg" alt="栖塘里 · 里仁镇 图版 2 / Qitang Li · Liren Town board 2" loading="lazy" width="1358" height="1920"><figcaption>图版 2<span class="cap-en">Board 2</span></figcaption></figure>
+              <figure class="tl-fig"><img src="assets/competition/qitangli-3.jpg" alt="栖塘里 · 里仁镇 图版 3 / Qitang Li · Liren Town board 3" loading="lazy" width="1358" height="1920"><figcaption>图版 3<span class="cap-en">Board 3</span></figcaption></figure>
             </div>
           </div>
         </div>
@@ -2893,7 +2900,8 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
   // ---- Scroll Reveal: content fades up block-by-block when a view is entered / scrolled ----
   // Robust vanilla implementation. A SINGLE global footer is mounted at the bottom of the
   // active view so it never floats and is reused across every page.
-  var REVEAL_SEL = '.eyebrow,.sec-title,.sec-sub,.exp-group,.exp-item,.awards-table,.honors,.honors li,.tl-title,.tl-item,.tl-fig,.contact-item,.pd-kicker,.pd-title,.pd-meta,.pd-lead,.ph-img,.pd-figs img,.pd-note,.gm-intro,.comp-intro,.map-block';
+  // 注意：不含 .tl-fig —— 时间线 40 张缩略图不需要逐个渐显，且曾因与 revealFirstScreen 抢时序而停在 opacity:0
+  var REVEAL_SEL = '.eyebrow,.sec-title,.sec-sub,.exp-group,.exp-item,.awards-table,.honors,.honors li,.tl-title,.tl-item,.contact-item,.pd-kicker,.pd-title,.pd-meta,.pd-lead,.ph-img,.pd-figs img,.pd-note,.gm-intro,.comp-intro,.map-block';
   var siteFooter = document.getElementById('siteFooter');
 
   // Move the single global footer into the current view so it always sits at the bottom of content.
@@ -3081,8 +3089,40 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
     {type:'cover', src:'assets/competition/forestbox-1.jpg',        title:'The Box of the Forest · Pristina', view:'comp-8'},
     {type:'cover', src:'assets/competition/zhoushan-1.jpg',         title:'Zhoushan Historic City Station', view:'comp-9'}
   ];
+  // ---- Jump from a competition card to its entry on the awards timeline ----
+  // Card click lands on 获奖 → 时间线 对应条目（文案承诺的「点击跳转到时间线对应项目」）。
+  // 详情页仍可从时间线条目名称点进去，不会变成孤岛。
+  function jumpToTimeline(v){
+    var el = document.getElementById('tl-' + v);
+    if(!el) return;
+    function land(){
+      var view = document.getElementById('view-awards');
+      if(!view) return;
+      // 落点直接脱离 reveal 体系：跳转时它与 revealFirstScreen 的 rAF/过渡互相抢时序，
+      // 结果常卡在 opacity:0。移除 .reveal 让内容按默认样式立即呈现，动效交给高亮条承担。
+      var subtree = [el].concat(Array.prototype.slice.call(el.querySelectorAll('.reveal')));
+      subtree.forEach(function(x){
+        x.classList.remove('reveal');
+        x.classList.add('is-visible');
+        x.style.transitionDelay = '';
+      });
+      // 用 offsetTop 链累加求落点：.reveal 的 translateY 会让 getBoundingClientRect 在动画期间漂移
+      var y = 0, n = el;
+      while(n && n !== view){ y += n.offsetTop; n = n.offsetParent; }
+      if(!n){ y = el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop; }
+      view.scrollTop = Math.max(0, y - 100);   // 100 > 导航 78px，条目名称不被压住
+      el.classList.add('tl-hit');
+      clearTimeout(el._hitT);
+      el._hitT = setTimeout(function(){ el.classList.remove('tl-hit'); }, 2400);
+    }
+    if(cur === 'awards'){ land(); return; }
+    go('awards');
+    // 620ms > curtain 420ms（归零 scrollTop）且 > revealFirstScreen 的 rAF，避免两边抢同一批元素
+    setTimeout(land, reduceMotion ? 60 : 620);
+  }
+
   var compGM = setupGridMotion(compGridEl, compGridItems, function(it){
-    go(it.view); // open the competition detail page, like the selected-works cards
+    jumpToTimeline(it.view); // 跳到获奖页时间线里这一条
   });
 
   function animateGrid(){
