@@ -1,6 +1,6 @@
 # DESIGN.md — Martin Hou 个人网站（多视图单文件 SPA · 英文为主）
 
-> AI 可读的设计系统规范。本文件约束单文件 `index.html`（2702 行）的视觉与交互，所有数值精确、与现有网页一致，可直接被 Cursor / Claude Code / Google Stitch 等代理消费。
+> AI 可读的设计系统规范。本文件约束单文件 `index.html`（3314 行）的视觉与交互，所有数值精确、与现有网页一致，可直接被 Cursor / Claude Code / Google Stitch 等代理消费。
 > 本文件已于 2026-12-03 依据 `index.html` 现状**完整对齐重写**：view 清单、组件、配色、字体、动效、页脚、文案均取自实际代码。
 > 色调气质参考：`Apple`（留白克制）+ `Airbnb`（人文暖调），不复制其品牌 / Logo / 文案；交互骨架仅借 `portfolio-itom` 的「卡片 → 详情」思路。
 > 用户硬约束：纯静态单文件 HTML（style+script 内联，GSAP 为唯一外链 JS）、移动端严禁横向滚动、内容只来自简历 / 确认补充、无科技感、禁套话、英文为主（仅一级标题保留中文）。
@@ -409,6 +409,7 @@ body.home-active nav .nav-links button::after{ background:var(--ink); }
 - 转场：curtain cover/reveal（.42s + .87s 复位）；reveal 首屏级联 + 滚动兜底（不用 IntersectionObserver）。
 - 页脚：全局唯一 `#siteFooter`，`mountFooter()` 挂到当前 view 底部；白色磨砂 + 香槟金。
 - 硬约束：单文件 HTML（style+script 内联）、移动端无页面横向滚动、真实内容、禁套话、不引入框架 / 构建工具（GSAP 为唯一外链脚本）。
+- 图片保护：`img` 默认 `pointer-events:none` + `-webkit-user-drag:none` + `-webkit-touch-callout:none` + `user-select:none`（右键 / 长按 / 拖拽命中容器而非图片）；`.pj-strip img` 保留 `pointer-events:auto` 以维持上浮动效，由 `contextmenu` / `dragstart` 拦截；右键落在图片上弹 `.guard-tip` 版权提示，非图片区域保持浏览器默认菜单。**注意：仅能挡住右键、长按、拖拽，开发者工具与截屏无法阻止。**
 
 **Component Prompts（可直接复制）**
 1. `基于 DESIGN.md 生成 #view-home 三区块：Hero（16:9 stage 左气泡卡+右视频+双滚动带）、About（方形头像+逐字 charfade 自述）、Features「我的书桌」（5 散物卡+4 配件，可拖拽+3D 倾斜）。`

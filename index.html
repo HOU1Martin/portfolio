@@ -49,7 +49,28 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
   body{max-width:100%}
-  img{max-width:100%;display:block}
+  /* ---------- 图片保护 IMAGE GUARD ---------- */
+  /* pointer-events:none 让右键/长按的落点变成外层容器而不是图片本身：
+     即使关闭 JS，浏览器也不会弹出「图片另存为 / 下载图片」。
+     .pj-strip 的缩略图保留指针事件以维持逐个上浮的动效，右键与长按由 JS 拦截。 */
+  img{
+    max-width:100%;display:block;
+    -webkit-user-drag:none;-webkit-user-select:none;user-select:none;
+    -webkit-touch-callout:none;pointer-events:none;
+  }
+  .pj-strip img{pointer-events:auto}
+  .guard-tip{
+    position:fixed;z-index:9999;pointer-events:none;left:0;top:0;
+    padding:9px 15px;border-radius:999px;
+    background:rgba(42,38,34,.93);color:#F5F0E6;
+    font-family:var(--sans);font-size:12px;font-weight:300;
+    letter-spacing:.2px;line-height:1.45;white-space:nowrap;
+    box-shadow:0 10px 26px rgba(42,38,34,.22);
+    opacity:0;transform:translate(-50%,-50%) scale(.94);
+    transition:opacity .26s var(--ease),transform .26s var(--ease);
+  }
+  .guard-tip.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .guard-tip .en{display:block;font-size:10px;letter-spacing:.3px;opacity:.58;margin-top:3px}
   a{color:inherit;text-decoration:none}
   button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
 
@@ -3238,6 +3259,54 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
       if(cur && (cur.indexOf('work-') === 0 || cur.indexOf('comp-') === 0)){ go('works'); }
     }
   });
+})();
+
+/* ---------- 图片保护 IMAGE GUARD ----------
+   1. img 默认 pointer-events:none，右键/长按命中容器而非图片 → 无「图片另存为」
+   2. 保留指针事件的图片（.pj-strip）在 contextmenu 阶段拦截
+   3. 任何位置拖拽图片都会被取消，无法拖到桌面或其它窗口
+   注意：这只能挡住右键、长按、拖拽三条常见路径；开发者工具、截图、插件无法阻止。 */
+(function(){
+  var tip=null, hideT=null;
+
+  function tipEl(){
+    if(!tip){
+      tip=document.createElement('div');
+      tip.className='guard-tip';
+      tip.innerHTML='图片版权归作者所有 · 请勿下载或转载<span class="en">Image © Martin Hou — please do not download or repost</span>';
+      document.body.appendChild(tip);
+    }
+    return tip;
+  }
+
+  function showTip(x,y){
+    var t=tipEl();
+    var pad=120;
+    t.style.left=Math.min(Math.max(x,pad),window.innerWidth-pad)+'px';
+    t.style.top=Math.min(Math.max(y,54),window.innerHeight-54)+'px';
+    t.classList.add('show');
+    clearTimeout(hideT);
+    hideT=setTimeout(function(){ t.classList.remove('show'); },2100);
+  }
+
+  // 命中检测：img 多为 pointer-events:none，event.target 不可靠，直接算包围盒
+  function overImage(x,y){
+    var im=document.images, i, r;
+    for(i=0;i<im.length;i++){
+      r=im[i].getBoundingClientRect();
+      if(r.width>4 && r.height>4 && x>=r.left && x<=r.right && y>=r.top && y<=r.bottom) return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('contextmenu',function(e){
+    if(e.target && e.target.tagName==='IMG'){ e.preventDefault(); showTip(e.clientX,e.clientY); return; }
+    if(overImage(e.clientX,e.clientY)){ e.preventDefault(); showTip(e.clientX,e.clientY); }
+  },false);
+
+  document.addEventListener('dragstart',function(e){
+    if(e.target && e.target.tagName==='IMG') e.preventDefault();
+  },true);
 })();
 </script>
 
