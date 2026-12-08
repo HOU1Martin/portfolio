@@ -579,61 +579,110 @@
   .feat-head .sec-sub{margin-bottom:0}
   /* reusable paper/fabric grain (CSS-only, no external image) */
   .home-features{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  /* the "desk": a relative stage the objects are scattered across, with a faint table surface */
-  .feat-desk{position:relative;max-width:1080px;margin:0 auto;
-    height:clamp(760px,84vh,900px);perspective:900px}
-  /* contact shadow the whole desk casts on the paper page */
-  .feat-desk::before{content:"";position:absolute;left:5%;right:5%;bottom:-16px;height:64px;z-index:0;
-    pointer-events:none;background:radial-gradient(ellipse at 50% 0%, rgba(70,46,20,.20), transparent 72%);
-    filter:blur(7px)}
-  .feat-desk::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-    border-radius:20px;background-image:var(--grain);background-size:200px 200px;
-    mix-blend-mode:soft-light;opacity:.20}
+  /* ===== 我的书桌 · a real 3-D stage you travel into as you scroll =====
+     .feat-desk  = a tall runway (3.2 screens)
+     .desk-stage = the sticky viewport that owns the perspective
+     .desk-scene = preserve-3d group; receives the camera push + pointer parallax
+     .desk-floor = the tabletop, a plane rotated about its TOP edge so the plank
+                   joints converge on the vanishing point (real foreshortening)
+     .desk-plane = the centred 1100-wide composition the objects scatter across
+     every object carries its own --z, so objects sit at real depth and parallax
+     against one another instead of being flat sprites on a gradient. */
+  .feat-desk{position:relative;z-index:1;
+    align-self:stretch;
+    margin-left:calc(-1 * clamp(20px,5vw,64px));
+    margin-right:calc(-1 * clamp(20px,5vw,64px));
+    height:320vh}
+  /* no travel animation → no runway to travel. The stage stays full-height and
+     simply sits in the page, so the composition is seen at rest. */
+  @media (prefers-reduced-motion:reduce){ .feat-desk{height:100vh} }
+  .desk-stage{position:sticky;top:-96px;height:100vh;overflow:hidden;
+    perspective:1200px;perspective-origin:50% 30%}
+  .desk-stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60% 36% at 20% 36%, rgba(255,251,238,.9), rgba(255,251,238,0) 74%),
+      radial-gradient(48% 30% at 84% 32%, rgba(255,246,226,.6), rgba(255,246,226,0) 78%),
+      linear-gradient(180deg, rgba(255,255,255,0) 0%, #FDF8EF 46%, #FAF2E1 100%)}
+  .desk-stage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+    background-image:var(--grain);background-size:200px 200px;
+    mix-blend-mode:soft-light;opacity:.15}
+  /* the camera lives on the stage so the flat floor layer and the 3-D object
+     layer get the exact same projection. The stage is transform-style:flat, so
+     the two layers composite in DOM order — the cards can never be swallowed by
+     the tabletop (which is what happens when a plane and upright objects share
+     one preserve-3d context). */
+  .desk-scene{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;
+    transform:translate3d(0,var(--py,0px),var(--cam,0px))
+              rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 
-  /* ---- the tabletop: a pale oak surface drawn as a plane tilted back in space ----
-     The plane is rotated about X inside its own perspective, so the plank joints
-     converge toward the far edge — that foreshortening is what reads as "a desk seen
-     slightly from above" instead of a flat floorboard pattern. */
-  .desk-surface{position:absolute;inset:0;z-index:0;pointer-events:none;
-    border-radius:20px;overflow:hidden;
-    box-shadow:0 32px 66px -26px rgba(74,50,22,.55),
-               0 12px 26px -14px rgba(74,50,22,.34),
-               0 1px 0 rgba(255,253,246,.6) inset}
-  .desk-surface::before{content:"";position:absolute;inset:0;
+  /* ---- the tabletop: a genuine plane, rotated about its far edge ----
+     Because it is a real 3-D plane inside the stage perspective, the plank joints
+     running away from the viewer converge on the vanishing point all by themselves
+     — no fake gradient tricks. Joints parallel to travel stay still (correct
+     physics); the cross joints live on .desk-grain and slide toward the viewer. */
+  .desk-floor{position:absolute;left:50%;top:30%;
+    width:3600px;margin-left:-1800px;height:1700px;
+    transform-origin:50% 0;overflow:hidden;pointer-events:none;
+    transform:translate3d(0,var(--py,0px),var(--cam,0px))
+              rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateX(59deg);
     background:
-      /* raking window light from the upper-left */
-      radial-gradient(ellipse 64% 40% at 18% -10%, rgba(255,254,248,.88), transparent 64%),
-      /* two soft organic streaks so the grain never reads as a mechanical repeat */
-      radial-gradient(ellipse 13% 32% at 33% 62%, rgba(120,86,46,.11), transparent 74%),
-      radial-gradient(ellipse 9% 26% at 73% 28%, rgba(120,86,46,.09), transparent 76%),
-      /* polished sheen along the near edge */
-      radial-gradient(ellipse 96% 22% at 54% 104%, rgba(255,250,238,.28), transparent 80%),
-      /* wood grain: two incommensurate band patterns = organic, non-repeating */
+      /* plank divisions running away from the viewer */
       repeating-linear-gradient(90deg,
-        rgba(120,86,46,.10) 0px, rgba(120,86,46,0) 20px,
-        rgba(120,86,46,.065) 48px, rgba(120,86,46,0) 96px),
+        rgba(96,62,26,.30) 0 2px, rgba(96,62,26,0) 2px 430px),
+      /* long grain streaks, two incommensurate pitches so it never tiles visibly */
       repeating-linear-gradient(90deg,
-        rgba(255,249,234,.11) 0px, rgba(255,249,234,0) 32px,
-        rgba(255,249,234,.065) 76px, rgba(255,249,234,0) 132px),
-      /* the far end recedes into a slightly deeper tone */
-      linear-gradient(180deg, rgba(96,64,28,.28) 0%, rgba(96,64,28,.08) 24%, rgba(96,64,28,0) 52%),
-      linear-gradient(176deg,#e0c9a6 0%,#d0b48b 56%,#b99765 100%)}
-  /* the slab's thickness (front face) + vignette + top rim highlight */
-  .desk-surface::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+        rgba(112,78,40,.10) 0 2px, rgba(112,78,40,0) 3px 26px,
+        rgba(255,250,236,.11) 26px 30px, rgba(255,250,236,0) 30px 88px),
+      repeating-linear-gradient(90deg,
+        rgba(112,78,40,.06) 0 1px, rgba(112,78,40,0) 2px 17px),
+      /* the far end is darker; the near end catches the window light */
+      linear-gradient(0deg,#a87f4c 0%,#bd9a68 22%,#cfb287 58%,#e0cba8 100%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.34) 5%,rgba(0,0,0,.82) 13%,#000 22%);
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.34) 5%,rgba(0,0,0,.82) 13%,#000 22%)}
+  /* cross joints + tonal bands: translated along the plane's own Y by scroll,
+     i.e. they rush toward the viewer. Period 268px = seamless wrap. */
+  .desk-grain{position:absolute;left:-2%;right:-2%;top:-100%;height:300%;
+    will-change:transform;
     background:
-      linear-gradient(180deg, rgba(255,253,246,.50) 0%, rgba(255,253,246,0) 13%),
-      radial-gradient(ellipse 120% 90% at 50% 32%, rgba(70,44,18,0) 46%, rgba(70,44,18,.22) 100%),
-      /* front face of the block: shadow where it meets the top, then the lit lip */
-      linear-gradient(0deg,
-        rgba(120,88,48,.95) 0px, rgba(104,76,40,.92) 11px,
-        rgba(176,144,94,.70) 12px, rgba(176,144,94,0) 15px,
-        rgba(70,44,18,.22) 15px, rgba(70,44,18,0) 34px);
-    box-shadow:inset 0 -1px 0 rgba(255,247,226,.5),
-               inset -1px 0 0 rgba(255,247,226,.20)}
-  /* outer wrapper = position + rotation (the physical tilt of the object) */
-  .desk-item{position:absolute;transform:rotate(var(--r,0deg));will-change:transform}
+      repeating-linear-gradient(0deg,
+        rgba(94,62,28,.34) 0 2px, rgba(94,62,28,.06) 2px 5px,
+        rgba(94,62,28,0) 5px 268px),
+      repeating-linear-gradient(0deg,
+        rgba(255,250,236,.18) 0 1px, rgba(255,250,236,0) 1px 268px)}
+  /* the 1100-wide composition the objects are scattered across (kept from the
+     old flat layout so every left/top % still means what it used to) */
+  .desk-plane{position:absolute;left:50%;top:50%;
+    width:min(1100px,92vw);height:min(760px,74vh);
+    transform:translate(-50%,-50%) translateY(var(--dy,0px)) scale(var(--dk,1));
+    transform-style:preserve-3d}
+
+  /* outer wrapper = position + depth + the physical tilt of the object.
+     --z is driven by scroll (flies in from the horizon), --fy by the landing drift,
+     --o by the distance fade. */
+  .desk-item{position:absolute;
+    transform:translate3d(0,var(--fy,0px),var(--z,0px)) rotate(var(--r,0deg));
+    opacity:var(--o,1);will-change:transform,opacity}
+  /* the HUD overlay: a sticky layer tracking the sticky stage, but flat 2-D and
+     therefore guaranteed to paint above the 3-D tabletop. margin-top cancels the
+     stage's height so it adds nothing to the runway's flow. */
+  /* the HUD overlay: fixed to the window (so it can never be swallowed by the
+     3-D tabletop below it) and only made visible while the stage is actually
+     pinned. The home view is the only renderer of this node, so switching pages
+     hides it for free. */
+  .desk-hud{position:fixed;inset:0;z-index:6;pointer-events:none;
+    opacity:0;visibility:hidden;transition:opacity .28s linear}
+  .desk-hud.on{opacity:1;visibility:visible}
+  /* scroll cue: the first frame is deliberately far-off and near-empty, so say
+     out loud that scrolling is what walks you up to the desk. Fades out by ~12%. */
+  .desk-hint{position:absolute;left:50%;bottom:26px;margin:0;
+    transform:translateX(-50%);white-space:nowrap;
+    font-family:var(--serif-cn);font-size:12px;letter-spacing:2.6px;
+    color:rgba(70,52,30,.72);text-shadow:0 1px 0 rgba(255,252,244,.55);
+    opacity:var(--ho,1)}
+  .desk-hint .link-en{font-family:var(--serif);font-style:italic;font-size:10.5px;
+    letter-spacing:.4px;margin-left:7px;opacity:.75}
   /* tidy-up button: puts every object back to its original spot */
-  .desk-tidy{position:absolute;right:18px;bottom:18px;z-index:9;
+  .desk-tidy{position:absolute;right:18px;bottom:18px;pointer-events:auto;
     font-family:var(--sans);font-size:12px;letter-spacing:1.6px;
     color:var(--ink);background:rgba(255,253,247,.62);
     border:1px solid rgba(96,68,34,.26);border-radius:30px;padding:8px 17px;
@@ -641,11 +690,13 @@
     box-shadow:0 2px 10px rgba(74,50,22,.10);
     transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
   .desk-tidy:hover{background:rgba(255,255,255,.92);color:var(--ink);border-color:rgba(96,68,34,.44)}
-  @media(max-width:760px){ .desk-tidy{display:none} }
-  /* inner card = the visual object + the scale-in entrance */
-  .desk-item .feat-card{transform:scale(.92);opacity:0;
-    transition:transform .7s var(--ease),opacity .7s var(--ease),box-shadow .35s}
-  .desk-item .feat-card.in{transform:scale(1);opacity:1}
+  .desk-tidy .link-en{font-family:var(--serif);font-style:italic;font-size:10.5px;
+    letter-spacing:.4px;margin-left:6px;opacity:.7}
+  @media(max-width:760px){ .desk-hud{display:none} }
+  /* inner card = the visual object. The fly-in drives the entrance now, so the
+     card itself stays visible — an IntersectionObserver is unreliable for a node
+     that lives inside a 3-D transformed subtree (it can stay stuck at opacity 0). */
+  .desk-item .feat-card{transition:box-shadow .35s}
   /* shared object base: layered contact shadow + paper/fabric grain overlay */
   .feat-card{cursor:grab;position:relative;isolation:isolate;background:#FAF7F1;border-radius:4px;
     box-shadow:
@@ -844,21 +895,23 @@
     background:radial-gradient(circle at 38% 32%,#C88860,#A06040);
     box-shadow:inset 0 0 0 2px #7c4630,0 2px 5px rgba(0,0,0,.22)}
 
-  /* positions / rotations / front-to-back overlap (desktop, larger, more spread out) */
-  .di-1{left:-4%;  top:-1%; width:380px;--r:-6deg; z-index:5}  /* poster */
-  .di-2{left:22%;  top:4%;  width:540px;--r:2deg;  z-index:3}  /* folder — the base sheet */
-  .di-3{left:60%;  top:-2%; width:330px;--r:-4deg; z-index:6}  /* vinyl */
-  .di-4{left:42%;  top:48%; width:370px;--r:7deg;  z-index:7}  /* polaroid — front */
-  .di-5{left:12%;  top:52%; width:190px;--r:-11deg;z-index:2}  /* bookmark */
+  /* positions / rotations / depth (--z) — the depth spread is what makes them
+     parallax against each other as the camera and the pointer move */
+  .di-1{left:-4%;  top:-1%; width:356px;--r:-6deg; --z:20px}    /* poster — front left */
+  .di-2{left:30%;  top:3%;  width:400px;--r:2deg;  --z:-80px}   /* folder — mid sheet */
+  .di-3{left:66%;  top:-3%; width:300px;--r:-4deg; --z:-45px}  /* vinyl — back right */
+  .di-4{left:41%;  top:44%; width:340px;--r:7deg;  --z:50px}    /* polaroid — foremost */
+  .di-5{left:11%;  top:51%; width:184px;--r:-11deg;--z:-20px}   /* bookmark — front left */
 
   /* ---- desk accessories ---- */
   /* accessories — draggable, with grab cursor */
   .desk-acc{position:absolute;z-index:1;cursor:grab;
-    transition:box-shadow .3s,transform .2s}
+    transform:translate3d(0,0,var(--z,0px)) rotate(var(--r,0deg));
+    transition:box-shadow .3s}
   .desk-acc:hover{box-shadow:0 6px 16px rgba(0,0,0,.40),0 2px 4px rgba(0,0,0,.25) !important}
   .desk-acc.dragging{cursor:grabbing;user-select:none;filter:brightness(1.06)}
   /* larger, more realistic pen: ~30 cm long at 320 px scale */
-  .acc-pen{left:1%;top:66%;width:320px;height:16px;transform:rotate(10deg);
+  .acc-pen{left:1%;top:66%;width:320px;height:16px;--r:10deg;--z:-120px;
     background:
       linear-gradient(180deg,rgba(255,255,255,.08) 0%,transparent 45%,rgba(0,0,0,.18) 100%),
       linear-gradient(180deg,#444 0%,#222 55%,#1a1a1a 100%);
@@ -876,11 +929,10 @@
     border-radius:3px 0 0 3px;border:1px solid rgba(0,0,0,.35);
     box-shadow:0 2px 4px rgba(0,0,0,.35)}
   /* double-sided tape roll — thicker, real adhesive visible */
-  .acc-tape{right:1%;top:36%;width:68px;height:68px;
+  .acc-tape{right:1%;top:36%;width:68px;height:68px;--r:-5deg;--z:20px;
     background:radial-gradient(circle at 36% 30%,#f5ede0,#e0d0b0 55%,#c8b490);
     border-radius:50%;border:2px solid #a08868;
-    box-shadow:0 5px 14px rgba(0,0,0,.38),inset 0 0 0 10px rgba(0,0,0,.06),inset 0 0 0 12px #ece0c8;
-    transform:rotate(-5deg)}
+    box-shadow:0 5px 14px rgba(0,0,0,.38),inset 0 0 0 10px rgba(0,0,0,.06),inset 0 0 0 12px #ece0c8}
   .acc-tape::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
     top:50%;left:50%;transform:translate(-50%,-50%);
     background:radial-gradient(circle at 38% 32%,#e8ddd0,#b8a080 80%);
@@ -893,10 +945,9 @@
       radial-gradient(circle,rgba(80,45,15,.04) 0%,transparent 70%);
     border:2px solid rgba(80,45,15,.10)}
   /* metal paperclip cluster */
-  .acc-clips{left:58%;top:68%;width:44px;height:22px;
+  .acc-clips{left:58%;top:68%;width:44px;height:22px;--r:18deg;--z:-60px;
     background:linear-gradient(180deg,#dcd4cc,#b0a8a0);border-radius:3px;
-    box-shadow:0 3px 7px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.55);
-    transform:rotate(18deg)}
+    box-shadow:0 3px 7px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.55)}
   .acc-clips::before{content:"";position:absolute;left:8px;top:-8px;width:12px;height:14px;
     border:2.5px solid #888;border-bottom:none;border-radius:6px 6px 0 0;
     box-shadow:0 2px 3px rgba(0,0,0,.22)}
@@ -914,16 +965,26 @@
       0 14px 24px -6px rgba(42,38,34,.30),
       0 40px 60px -18px rgba(42,38,34,.50)}
 
-  /* on small screens, lay the objects out as a tidy stacked column (keep the tilt) */
+  /* on small screens the 3-D stage collapses into a tidy stacked column */
   @media (max-width:760px){
-    .feat-desk{height:auto;display:flex;flex-direction:column;align-items:center;gap:26px}
+    .feat-desk{height:auto;margin-left:0;margin-right:0}
+    .desk-stage{position:static;height:auto;overflow:visible;perspective:none}
+    .desk-stage::after{display:none}
+    .desk-scene{position:static;transform:none}
+    .desk-plane{position:relative;left:auto;top:auto;transform:none;
+      width:auto;height:auto;display:flex;flex-direction:column;align-items:center;
+      gap:26px;padding:30px 0}
     .desk-item{position:relative!important;left:auto!important;top:auto!important;
-      width:min(82vw,320px)!important;margin:0!important;transform:rotate(var(--r))!important}
-    /* the tilt only reads at desktop size — on a phone use a flat pale surface */
-    .desk-surface::before{background:
-      radial-gradient(ellipse 80% 50% at 24% 0%, rgba(255,252,241,.6), transparent 66%),
-      linear-gradient(176deg,#ddc5a1 0%,#c9ac7e 58%,#b3915f 100%)}
-    .feat-desk::before{display:none}
+      width:min(82vw,320px)!important;margin:0!important;
+      transform:rotate(var(--r))!important;opacity:1!important}
+    .desk-acc,.desk-grain{display:none}
+    /* the perspective tilt only reads at desktop size — on a phone, a flat pale surface */
+    .desk-floor{position:absolute;inset:0;width:auto;margin:0;height:auto;
+      transform:none;border-radius:16px;
+      -webkit-mask-image:none;mask-image:none;
+      background:
+        radial-gradient(ellipse 80% 50% at 24% 0%, rgba(255,252,241,.6), transparent 66%),
+        linear-gradient(176deg,#ddc5a1 0%,#c9ac7e 58%,#b3915f 100%)}
   }
   @media (prefers-reduced-motion: reduce){
     .desk-item .feat-card{transform:none!important;opacity:1!important;transition:none}
@@ -1507,8 +1568,11 @@
       <h2 data-page-node-id="AoxGt3vL8vCHD8AwhKnTQ8" class="sec-title">我的书桌</h2>
       <p data-page-node-id="tGet9dZgOtsaKrOF3LvCnm" class="sec-sub"><span data-page-node-id="pcgmB1vube577CHZgEyc87" class="sub-zh">散落在书桌上的东西</span><span data-page-node-id="zqql5EtftgrohXTjZvUrTb" class="sub-en">Things scattered across my desk</span></p>
     </div>
-    <div data-page-node-id="XxzDV8MjW2ITZ6S1RUrcRc" class="feat-desk">
-      <div class="desk-surface" aria-hidden="true"></div>
+    <div data-page-node-id="XxzDV8MjW2ITZ6S1RUrcRc" class="feat-desk" id="featDesk">
+     <div class="desk-stage" id="deskStage">
+      <div class="desk-floor" aria-hidden="true"><span class="desk-grain"></span></div>
+      <div class="desk-scene" id="deskScene">
+        <div class="desk-plane" id="deskPlane">
       <!-- 1 · A3 design poster (项目类型) — curled corner, washi tape -->
       <div data-page-node-id="FuElwn1iQGVhfomDBL0JfX" class="desk-item di-1">
         <div data-page-node-id="yQpZKS9s0ZOvV6Cz4OUtyj" tabindex="0" role="group" class="feat-card obj-poster" aria-label="项目类型 Project Types">
@@ -1570,7 +1634,18 @@
       <div data-page-node-id="GJxH7MQIJGQTXTSjjfHu47" class="desk-acc acc-tape" aria-hidden="true"></div>
       <div data-page-node-id="em1WJj3fJVrARMBrFdHgLW" class="desk-acc acc-coffee" aria-hidden="true"></div>
       <div data-page-node-id="wq9AQEB5xGfalLT7HfASsu" class="desk-acc acc-clips" aria-hidden="true"></div>
+        </div><!-- /desk-plane -->
+      </div><!-- /desk-scene -->
+     </div><!-- /desk-stage -->
+     <!-- HUD lives OUTSIDE .desk-stage: the tabletop is a real 3-D plane whose
+          near edge comes far toward the camera, and inside a perspective context
+          Chromium depth-sorts by geometry — a flat child of the stage gets painted
+          under the tabletop no matter what z-index it carries. As a sibling of the
+          stage this overlay is composited in plain 2-D, above everything. -->
+     <div class="desk-hud" id="deskHud">
+      <p class="desk-hint" aria-hidden="true">向下滚动，走近书桌<span class="link-en">Scroll to approach</span></p>
       <button data-page-node-id="4LPbmqUnErm2GT99U2APOv" class="desk-tidy" id="deskTidy" type="button" aria-label="整理桌面，把所有物件归位 · Tidy up the desk">整理桌面<span data-page-node-id="Xi1N2ziCTgGVqjEEIDdYs7" class="link-en">Tidy up</span></button>
+     </div><!-- /desk-hud -->
     </div>
   </section>
 
@@ -2662,14 +2737,15 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
     var tiltTarget = null;
 
     function resetTilt(el){
-      el.style.transform = 'rotate(var(--r,0deg))';
+      el.style.transform = '';          // fall back to the CSS rule, which keeps --z
       el.style.zIndex = '';
     }
     function applyTilt(el, cx, cy){
       var r = el.getBoundingClientRect();
       var x = (cx - (r.left + r.width / 2)) / 25;
       var y = (cy - (r.top  + r.height / 2)) / 25;
-      el.style.transform = 'perspective(900px) rotateY(' + x.toFixed(2) + 'deg) rotateX(' + (-y).toFixed(2) + 'deg) scale(1.04)';
+      // keep the depth translate: the stage already supplies the perspective
+      el.style.transform = 'translate3d(0,0,var(--z,0px)) rotateY(' + x.toFixed(2) + 'deg) rotateX(' + (-y).toFixed(2) + 'deg) scale(1.04)';
       el.style.zIndex = 60;
     }
     function findItem(target){
@@ -2687,8 +2763,8 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
         var dx = e.clientX - dragState.startClientX;
         var dy = e.clientY - dragState.startClientY;
         var item = dragState.item;
-        // clear inline transform during drag to avoid rotation conflicts
-        item.style.transform = 'none';
+        // keep the object on its own depth plane while dragging
+        item.style.transform = 'translate3d(0,0,var(--z,0px))';
         item.style.left = (dragState.origLeft + dx) + 'px';
         item.style.top  = (dragState.origTop  + dy) + 'px';
         return;
@@ -2747,7 +2823,7 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
       else if(e.key === 'ArrowDown'){ dy = step; }
       else return;
       e.preventDefault();
-      item.style.transform = 'rotate(var(--r,0deg))';
+      item.style.transform = 'translate3d(0,0,var(--z,0px)) rotate(var(--r,0deg))';
       item.style.left = (item.offsetLeft + dx) + 'px';
       item.style.top  = (item.offsetTop  + dy) + 'px';
     }, false);
@@ -2760,11 +2836,26 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
     var btn = document.getElementById('deskTidy');
     if(!desk || !btn) return;
     var items = Array.prototype.slice.call(desk.querySelectorAll('.desk-item, .desk-acc'));
-    var home = items.map(function(el){ return { el:el, left:el.offsetLeft, top:el.offsetTop }; });
+    // Snapshot lazily: the desk is inside #view-home, which is display:none while
+    // this script runs — reading offsetLeft then would record 0,0 for every object
+    // and "tidy up" would pile them all into the corner.
+    var home = null;
+    function snapshot(){
+      var ok = false;
+      var snap = items.map(function(el){
+        var o = { el:el, left:el.offsetLeft, top:el.offsetTop };
+        if(o.left || o.top) ok = true;
+        return o;
+      });
+      if(ok) home = snap;
+    }
+    window.addEventListener('load', snapshot);
     btn.addEventListener('click', function(){
+      if(!home) snapshot();
+      if(!home) return;
       home.forEach(function(h){
         h.el.style.transition = 'left .62s cubic-bezier(.34,1.2,.64,1), top .62s cubic-bezier(.34,1.2,.64,1)';
-        h.el.style.transform = 'rotate(var(--r,0deg))';
+        h.el.style.transform = 'translate3d(0,0,var(--z,0px)) rotate(var(--r,0deg))';
         h.el.style.left = h.left + 'px';
         h.el.style.top  = h.top  + 'px';
       });
@@ -2774,6 +2865,153 @@ Outstanding Student (Shixue Shigan Award)​</span></li>
     });
   }
   initDeskTidy();
+
+  // ---- Features desk: the 3-D stage — scroll drives the camera and the fly-in ----
+  function initDesk3D(){
+    var desk  = document.getElementById('featDesk');
+    var stage = document.getElementById('deskStage');
+    var scene = document.getElementById('deskScene');
+    var view  = document.getElementById('view-home');
+    if(!desk || !stage || !scene || !view) return;
+
+    var grain = scene.querySelector('.desk-grain');
+    var hud   = document.getElementById('deskHud');
+    var items = Array.prototype.slice.call(scene.querySelectorAll('.desk-item'));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wideMQ = window.matchMedia('(min-width:761px)');
+    var ORDER  = ['di-1','di-3','di-2','di-4','di-5'];   // the order they arrive in
+
+    items.forEach(function(el){
+      var rank = ORDER.length;
+      for(var i = 0; i < ORDER.length; i++){ if(el.classList.contains(ORDER[i])) rank = i; }
+      el._rank = rank;
+      el._z1 = parseFloat(getComputedStyle(el).getPropertyValue('--z')) || 0;  // resting depth
+      el._z0 = -1450 - rank * 190;                                            // depth it comes from
+      el._s  = -0.16 + rank * 0.12;                                           // when it starts landing
+    });
+
+    var raf = 0;
+    var plane = document.getElementById('deskPlane');
+
+    // The objects are sized in px, so on a short viewport the foremost card would
+    // run past the fold. Measure the resting composition once and fit it.
+    var fitted = false;
+    function fit(){
+      if(!plane) return;
+      // measure the resting composition: strip the scroll-driven values first, but
+      // remember them so a failed measurement (view hidden) can't wipe the fit
+      var saved = items.map(function(el){ return el.getAttribute('style') || ''; });
+      items.forEach(function(el){
+        el.style.removeProperty('--z');
+        el.style.removeProperty('--fy');
+        el.style.removeProperty('--o');
+        el.style.transform = '';
+      });
+
+      var sr = stage.getBoundingClientRect();
+      var t = Infinity, b = -Infinity, l = Infinity, r2 = -Infinity;
+      items.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(!r.width || !r.height) return;
+        if(r.top    < t) t = r.top;
+        if(r.bottom > b) b = r.bottom;
+        if(r.left   < l) l = r.left;
+        if(r.right  > r2) r2 = r.right;
+      });
+      if(!isFinite(t) || b <= t){
+        items.forEach(function(el, i){ el.setAttribute('style', saved[i]); });
+        return;                                    // not laid out yet — try again later
+      }
+
+      var PAD_TOP = 92, PAD_BOT = 16;          // 92 clears the fixed nav
+      var avail = Math.max(220, (sr.height - PAD_TOP - PAD_BOT) * 0.95);   // a little air all round
+      var k = Math.min(1, avail / (b - t));
+      if(r2 > l) k = Math.min(k, Math.max(.4, sr.width - 48) / (r2 - l));
+      k = Math.max(.42, k);
+
+      // scale about the plane centre, then shift so the composition sits centred
+      // between the nav and the fold
+      var compC  = (t + b) / 2 - sr.top;
+      var planeC = sr.height / 2;
+      var boxH = sr.height - PAD_TOP - PAD_BOT;
+      var dy = (PAD_TOP + boxH / 2) - (planeC + k * (compC - planeC));
+
+      plane.style.setProperty('--dk', k.toFixed(3));
+      plane.style.setProperty('--dy', dy.toFixed(1) + 'px');
+      fitted = true;
+    }
+
+    function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function schedule(){ if(!raf) raf = requestAnimationFrame(paint); }
+
+    function paint(){
+      raf = 0;
+      if(!view.classList.contains('active')) return;
+      if(!fitted) fit();                        // first paint after the view appears
+      // Progress straight off the runway's own position: 0 the moment the stage
+      // pins, 1 the moment it lets go. No cached offsets to go stale after a
+      // view switch or a resize.
+      var dr = desk.getBoundingClientRect();
+      var run = Math.max(1, desk.offsetHeight - stage.offsetHeight);
+      var p = clamp01(-dr.top / run);
+
+      var animate = !reduce && wideMQ.matches;
+
+      // HUD: only while the stage is pinned — i.e. while there is desk to see
+      if(hud){
+        var pinned = dr.top <= 0 && dr.top > -run;
+        if(pinned !== hud._on){ hud._on = pinned; hud.classList.toggle('on', pinned); }
+        hud.style.setProperty('--ho', animate ? Math.max(0, 1 - p / 0.12).toFixed(2) : '0');
+      }
+
+      // camera: a slow push-in that never crosses the near plane
+      stage.style.setProperty('--cam', animate ? (-70 + p * 70).toFixed(1) + 'px' : '0px');
+      stage.style.setProperty('--py',  animate ? ((1 - p) * 54).toFixed(1) + 'px' : '0px');
+
+      items.forEach(function(el){
+        if(!animate){
+          el.style.removeProperty('--z');
+          el.style.removeProperty('--fy');
+          el.style.removeProperty('--o');
+          return;
+        }
+        var t = clamp01((p - el._s) / 0.42);
+        t = t * t * (3 - 2 * t);                       // smoothstep: no hard stop
+        el.style.setProperty('--z', (el._z1 + (el._z0 - el._z1) * (1 - t)).toFixed(1) + 'px');
+        el.style.setProperty('--fy', ((1 - t) * 66).toFixed(1) + 'px');
+        el.style.setProperty('--o',  (0.10 + 0.90 * Math.min(1, t * 1.9)).toFixed(3));
+      });
+      if(grain && animate){
+        // cross joints slide along the plane's own Y → they rush at the viewer.
+        // 268px is the pattern period, so the wrap is invisible.
+        grain.style.transform = 'translate3d(0,' + ((p * 2500) % 268).toFixed(1) + 'px,0)';
+      }
+    }
+
+    if(!reduce && wideMQ.matches){
+      stage.addEventListener('pointermove', function(e){
+        var r = stage.getBoundingClientRect();
+        stage.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 3.4).toFixed(2) + 'deg');
+        stage.style.setProperty('--ry', ( ((e.clientX - r.left) / r.width  - .5) * 4.6).toFixed(2) + 'deg');
+      }, {passive:true});
+      stage.addEventListener('pointerleave', function(){
+        stage.style.setProperty('--rx', '0deg');
+        stage.style.setProperty('--ry', '0deg');
+      });
+    }
+
+    view.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('scroll', schedule, {passive:true});
+    var rzT = 0;
+    window.addEventListener('resize', function(){ clearTimeout(rzT); rzT = setTimeout(function(){ fit(); schedule(); }, 140); });
+    window.addEventListener('load', function(){ fit(); schedule(); });
+    var nav = document.querySelector('nav');
+    if(nav) nav.addEventListener('click', function(){ setTimeout(function(){ fit(); schedule(); }, 80); });
+
+    fit();
+    paint();
+  }
+  initDesk3D();
 
   // ---- HERO CARD · squishy "捏捏乐" bubble: press to tighten + spit pop bubbles ----
   function initHeroBubble(){

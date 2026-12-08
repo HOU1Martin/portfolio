@@ -13,7 +13,7 @@
 - **语言**：正文全英文为主；仅一级标题（作品 / 项目 / 经历 / 获奖 / 联系 / 我的书桌）、About 定位语与少量作品中文名保留中文。
 - **定位主线**：**a versatile maker across architecture, design, and product**（横跨建筑 / 设计 / 产品的复合型人才）。**当前版本已重新引入 AI 表达**：About 末行含 "A deep user of AI tools, an explorer of vibe coding, and a quick adopter of new things."，Hero kicker 含 "Architecture · Design · AI"，项目页含 World Bank + AI 辅助分析。
 - **架构**：**多视图（view）单文件 SPA**，共 **20 个 view**；每个 `<section class="view" id="view-X">` 为 `position:fixed; inset:0` 全屏层，内部 `overflow-y:auto` 独立竖滚，`go()` 切换。
-- **首页三重结构**：Hero（气泡卡 + 视频 + 滚动带）→ About（方形头像 + 逐字浮现自述）→ Features「我的书桌」（5 张可拖拽散物卡 + 4 个配件，3D 倾斜跟随）。首页是唯一不使用 `.reveal` 的视图。
+- **首页三重结构**：Hero（气泡卡 + 视频 + 滚动带）→ About（方形头像 + 逐字浮现自述）→ Features「我的书桌」（**3-D 舞台**：320vh 跑道 + sticky 舞台 + 真实透视桌面，滚动时相机沿桌面推进，5 张散物卡按深度错峰从灭点飞来；4 个配件同理）。首页是唯一不使用 `.reveal` 的视图。
 - **页脚**：**全局唯一一份** `#siteFooter`，初始位于 `<body>` 开头（`display:none`），由 `mountFooter(view)` 在切换视图时 `appendChild` 到当前 view 末尾并设为 `display:block`；白色磨砂玻璃 + 香槟金文字。
 - **作品交互**：作品页含**地图交互**（world.svg + 11 pin）+ 两个**自动滚动 GridMotion 轮播**（精选作品 / 竞赛作品）；点击卡片跳独立项目视图 `work-1…5` / `comp-1…9`。
 - **转场**：curtain 覆盖（.42s cubic-bezier(.7,0,.2,1)）→ 切换 active + scrollTop=0 + mountFooter + revealFirstScreen → curtain 揭开；.87s 复位。
@@ -201,24 +201,57 @@ body.home-active nav .nav-links button::after{ background:var(--ink); }
 .about-line .ch{ opacity:.12; transition:opacity .2s linear; }            /* char-fade: per-character brightening on scroll */
 
 /* ============ HOME / FEATURES「我的书桌」 ============ */
+/* 舞台模型：跑道 + sticky 舞台 + 一块真正的 3-D 桌面
+   .feat-desk  320vh 的跑道；滚过它 = 相机沿桌面向前推进（reduce 动效时退化为 100vh）
+   .desk-stage sticky 舞台，独占视口；perspective:1200px / perspective-origin:50% 30%
+   .desk-floor 桌面平面：3600×1700，transform-origin:50% 0，rotateX(59deg)
+               板缝靠真实透视自然收敛到灭点（不是渐变模拟），远端用 mask 融进背景
+   .desk-grain 横向板缝层：随滚动 translate3d(0,(p*2500)%268,0)，268px 是图案周期，循环无缝
+   .desk-scene preserve-3d 组：与 .desk-floor 读同一组相机变量，两者永远同一投影
+   .desk-plane 构图平面 min(1100px,92vw) × min(760px,74vh)，--dk/--dy 由 fit() 实测写入
+   .desk-hud   position:fixed 覆盖层，放在 .desk-stage 之外（3-D 上下文里会被桌面压住） */
 .feat-head{ max-width:1080px; margin:0 auto 26px; }
-.feat-desk{ position:relative; max-width:1080px; margin:0 auto; height:clamp(760px,84vh,900px); perspective:900px; }
-/* the tabletop: a pale oak slab with pseudo-3D depth cues —
-   receding shadow at the far end, raking window light, a front lip (thickness), a drop shadow */
-.desk-surface{ position:absolute; inset:0; z-index:0; pointer-events:none; border-radius:20px; overflow:hidden;
-  box-shadow:0 32px 66px -26px rgba(74,50,22,.55), 0 12px 26px -14px rgba(74,50,22,.34); }
-.desk-surface::before{ /* surface: light pool + organic grain (two incommensurate bands) + far-end recession */ }
-.desk-surface::after{ /* front face lip (≈11px) + rim highlight + vignette */ }
-.feat-desk::before{ /* contact shadow the whole desk casts on the paper */ }
-.desk-item{ position:absolute; transform:rotate(var(--r,0deg)); will-change:transform; cursor:grab; }
-.desk-item .feat-card{ transform:scale(.92); opacity:0; transition:transform .6s var(--ease), opacity .6s; }
-.desk-item .feat-card.in{ transform:scale(1); opacity:1; }
-.feat-card{ cursor:grab; position:relative; isolation:isolate; background:#FAF7F1; border-radius:4px;
-  box-shadow:多层接触阴影; }
-.desk-item:hover, .desk-item.dragging, .desk-acc:hover, .desk-acc.dragging{ z-index:60; }
-/* 5 张散物卡：obj-poster（A3 海报+胶带+卷角）/ obj-folder（牛皮文件夹+回形针）/ obj-vinyl（黑胶唱片）/ obj-polaroid（拍立得）/ obj-bookmark（书签+流苏），均含中英双语文案 */
-/* 4 个配件（aria-hidden，可拖拽纯视觉）：acc-pen / acc-tape / acc-coffee / acc-clips */
-/* 3D 倾斜：perspective(900px) rotateY/rotateX 跟随鼠标；拖拽时 transform:none + left/top 位移 */
+.feat-desk{ position:relative; z-index:1; align-self:stretch; height:320vh;
+  margin-left:calc(-1 * clamp(20px,5vw,64px)); margin-right:calc(-1 * clamp(20px,5vw,64px)); }
+@media (prefers-reduced-motion:reduce){ .feat-desk{ height:100vh; } }   /* 不动就没有跑道 */
+.desk-stage{ position:sticky; top:-96px; height:100vh; overflow:hidden;
+  perspective:1200px; perspective-origin:50% 30%; }
+  /* top:-96px 抵消 .view 的 96px 上内边距，让舞台贴齐视口顶边；用 top:0 会让整块
+     舞台下沉 96px，最前卡片与底部按钮都会被折页切掉 */
+.desk-stage::before{ /* 窗光：两团暖色 radial（20% 36% / 84% 32%）+ 底部纸底 linear */ }
+.desk-stage::after{ /* 全局噪点 var(--grain)，soft-light .15，z-index:4，pointer-events:none */ }
+.desk-floor{ position:absolute; left:50%; top:30%; width:3600px; margin-left:-1800px; height:1700px;
+  transform-origin:50% 0; overflow:hidden; pointer-events:none;
+  transform:translate3d(0,var(--py,0px),var(--cam,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateX(59deg);
+  background: 板缝(90deg 每 430px) + 两组不成整数比的木纹(90deg) + 远暗近亮 linear(0deg);
+  -webkit-mask-image / mask-image: linear-gradient(180deg, transparent 0, .34 5%, .82 13%, #000 22%); }
+.desk-grain{ position:absolute; left:-2%; right:-2%; top:-100%; height:300%; will-change:transform;
+  background: 横向板缝(0deg, 周期 268px) + 高光细线(0deg, 周期 268px); }
+.desk-plane{ position:absolute; left:50%; top:50%; width:min(1100px,92vw); height:min(760px,74vh);
+  transform:translate(-50%,-50%) translateY(var(--dy,0px)) scale(var(--dk,1)); transform-style:preserve-3d; }
+.desk-item{ position:absolute; opacity:var(--o,1); will-change:transform,opacity;
+  transform:translate3d(0,var(--fy,0px),var(--z,0px)) rotate(var(--r,0deg)); cursor:grab; }
+/* 深度即层序：preserve-3d 上下文里 z-index 排序失效，前后关系一律由 --z 决定
+   di-1 海报 20px（前左）· di-2 文件夹 -80px（中层）· di-3 黑胶 -45px（前右）
+   di-4 拍立得 50px（最前）· di-5 书签 -20px（前左） */
+.desk-item .feat-card{ transition:box-shadow .35s }   /* 入场交给飞入动画，不再用 IntersectionObserver */
+.desk-acc{ position:absolute; transform:translate3d(0,0,var(--z,0px)) rotate(var(--r,0deg)); }
+  /* 4 个配件（aria-hidden，纯视觉）：acc-pen --z:-120px / acc-tape 20px / acc-clips -60px / acc-coffee */
+/* 5 张散物卡：obj-poster（A3 海报+胶带+卷角）/ obj-folder（牛皮文件夹+回形针）/ obj-vinyl（黑胶唱片）
+   / obj-polaroid（拍立得）/ obj-bookmark（书签+流苏），均含中英双语文案，可拖拽、可键盘微调 */
+.desk-hud{ position:fixed; inset:0; z-index:6; pointer-events:none;
+  opacity:0; visibility:hidden; transition:opacity .28s linear; }
+.desk-hud.on{ opacity:1; visibility:visible; }
+.desk-tidy{ position:absolute; right:18px; bottom:18px; pointer-events:auto; /* 整理桌面胶囊 */ }
+.desk-hint{ position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
+  opacity:var(--ho,1); /* 「向下滚动，走近书桌」；随 p 在 0~12% 区间淡出 */ }
+/* 滚动驱动（initDesk3D，单个 rAF 里改 CSS 变量，不碰布局属性）
+   p = clamp01(-deskRect.top / (deskH - stageH))   实时推导，不缓存偏移（切视图/改尺寸都不会失效）
+   --cam -70 → 0、--py 54 → 0                     相机缓慢推进，永不越过近平面
+   物件按 rank 错峰：_s = -0.16 + rank*0.12，区间 0.42，t = smoothstep(clamp01((p-_s)/0.42))
+   --z：静止值 ← -1450 - rank*190 · --fy：66 → 0 · --o：.10 → 1
+   fit()：剥离滚动变量 → 量物件包裹盒 → k = min(1, avail/h, (w-48)/w) → 写 --dk/--dy
+   鼠标视差：--rx ±1.7deg / --ry ±2.3deg 写在 stage 上，两个图层共享同一相机 */
 
 /* ============ WORKS（地图 + 双轮播） ============ */
 .works-intro{ margin:0 0 14px; max-width:660px; font-size:15px; line-height:1.5; color:var(--ink-soft); }
@@ -364,7 +397,7 @@ body.home-active nav .nav-links button::after{ background:var(--ink); }
   box-shadow: 0 4px 24px rgba(0,0,0,.06), inset 0 1px 0 rgba(255,255,255,.5);
   ```
 - **Surface Layers**：`bg(#FFFFFF) → paper-2(#F2ECE1，卡片/rail/onors/curtain) → 卡片 hover 抬升 → 地图卡片 / curtain 覆盖层`。
-- **Z-index Scale**：nav 70 · 滚动带 1 · hero 卡 3 · 气泡 5 · poke-hint 6 · map-lead 64 · map-card 66 · nav 70 · curtain 90；书桌拖拽/hover 60。
+- **Z-index Scale**：nav 70 · 滚动带 1 · hero 卡 3 · 气泡 5 · poke-hint 6 · 书桌 HUD（fixed，独立于 3-D 舞台）6 · map-lead 64 · map-card 66 · nav 70 · curtain 90。**书桌物件不再用 z-index**：在 `preserve-3d` 上下文里它不生效，层序一律由 `--z` 深度变量决定。
 - **Backdrop Effects**：顶栏 `blur(10px)`；Hero 卡 `blur(18px) saturate(160%)`；页脚 `blur(20px) saturate(180%)`；地图工具条 `blur(14px)`、pin 标签 `blur(4px)`；curtain 用纯色（可选 `.light`）。
 
 ---
@@ -405,7 +438,7 @@ body.home-active nav .nav-links button::after{ background:var(--ink); }
   - `.brand small`（PORTFOLIO）移动端隐藏；导航字号降到 14px、字距 1px、gap 14px。
   - `.footer-grid` 移动单列 → 桌面 12 列；`.footer-links` 移动单列 → 桌面 3 列。
   - `.about-inner` 移动单列（头像 `max-width:200px`）。
-  - `.feat-desk` 移动由散落绝对定位改为 `position:relative; display:flex; flex-direction:column; gap:26px`，卡片 `left/top:auto!important`、取消 scale/opacity（垂直列表）。
+  - `.feat-desk` 移动整段降级：`height:auto`、`.desk-stage` 去 sticky / 去 perspective / `overflow:visible`、`.desk-plane` 变 `display:flex; flex-direction:column; gap:26px` 的纵向列表，卡片 `left/top:auto!important` 且恢复完整不透明度；`.desk-floor` 退成一张平铺木色底（`inset:0`、去 mask），`.desk-acc / .desk-grain / .desk-hud`（整理按钮 + 滚动提示）全部 `display:none`。
   - `.map-card` 移动 `width:92vw`；`.mc-img` flex-basis 80px。
 - **Font Scaling**：区块标题 `clamp(30px,6vw,48px)`；About 行 `clamp(18px,2.4vw,26px)`；正文保持 14.5–16px，用 `clamp()` 平滑过渡。
 - **防横向滚动**：`html,body{overflow-x:hidden}`；`.view{overflow-x:hidden}`；`*,*::before,*::after{box-sizing:border-box}`；`img{max-width:100%}`；仅 GridMotion / rail 内部可横滑。
